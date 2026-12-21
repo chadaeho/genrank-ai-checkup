@@ -1,0 +1,5 @@
+.env
+*.key
+.grk
+__pycache__/
+.DS_Store
