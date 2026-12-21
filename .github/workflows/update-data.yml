@@ -1,0 +1,47 @@
+name: GenRank 데이터 갱신
+
+on:
+  schedule:
+    - cron: "17 1 * * *"   # 매일 10:17 KST — 한도 안에서 오래된 지역부터 이어 받음
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      HAS_KEY: ${{ secrets.GENRANK_API_KEY != '' }}
+    steps:
+      - name: Secret 확인
+        if: env.HAS_KEY != 'true'
+        run: echo "::notice::GENRANK_API_KEY Secret이 없어 수집을 건너뜁니다."
+      - uses: actions/checkout@v4
+        if: env.HAS_KEY == 'true'
+      - uses: actions/setup-python@v5
+        if: env.HAS_KEY == 'true'
+        with:
+          python-version: "3.12"
+      - name: GenRank.com API에서 받기
+        if: env.HAS_KEY == 'true'
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+          GENRANK_RESERVE: "30"
+          GENRANK_MONTH_RESERVE: "100"
+        run: python scripts/fetch.py
+      - name: 바뀐 데이터 커밋
+        if: env.HAS_KEY == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -m "데이터 갱신 (Source: GenRank.com)"
+          git pull --rebase --autostash origin main
+          git push origin HEAD:main
