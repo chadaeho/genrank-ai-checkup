@@ -113,6 +113,7 @@ def compact(res):
     """한 질문(업종 × 지역) 결과를 화면에 필요한 만큼만 줄임."""
     q = res["question"]
     names = {e["id"]: e["name"] for e in res.get("entities", [])}
+    slugs = {e["id"]: e["slug"] for e in res.get("entities", []) if e.get("slug")}  # GenRank.com 가게 페이지 주소용
     models = [{"id": m["model_id"], "name": m["name"], "w": m["weight"]} for m in res.get("models", [])]
     resp, measured = {}, []
     for r in res.get("responses", []):
@@ -138,7 +139,7 @@ def compact(res):
         "q": q["text"], "slug": q["slug"], "week": res.get("week_start"),
         "mv": res.get("methodology_version"), "measured": max(measured) if measured else None,
         "from_week": res.get("cells_4w", {}).get("from_week"),
-        "models": models, "trials": trials, "resp": resp, "cells": cells, "names": names,
+        "models": models, "trials": trials, "resp": resp, "cells": cells, "names": names, "slugs": slugs,
     }
 
 
