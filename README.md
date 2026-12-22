@@ -2,7 +2,7 @@
 
 > 손님이 ChatGPT·네이버 AI 브리핑·구글 AI 개요 등 **AI 6곳에 이번 주 실제로 물은 추천 답변**으로 매주 새 회차를 자동 출제하는 6문제 모의고사. 문제지·OMR 답안지·빨간 펜 채점·성적통지표 형식. 부가 기능으로 우리 가게 **AI 노출 건강검진**과 지역·업종별 주간 정리 페이지 제공
 
-- 서비스 주소: https://chadaeho.github.io/genrank-ai-checkup/ (모의고사) · `/check/` (AI 노출 건강검진) · `/r/` (지역·업종별 주간 정리)
+- 서비스 주소: https://chadaeho.github.io/genrank-ai-checkup/ (모의고사) · `/course/{지역}/` (AI가 함께 고른 반나절 탐방 코스) · `/check/` (AI 노출 건강검진) · `/r/` (지역·업종별 주간 정리)
 - 데이터 출처: **GenRank.com** (API v2)
 - GenRank.com 개발·영상 공모전 2027 개발 트랙 출품작
 
@@ -25,7 +25,16 @@
 
 - 75개 지역별 문제지 + 전국판, 같은 주·같은 지역이면 언제 만들어도 같은 문제(주차+지역을 씨앗으로 쓰는 난수)
 - 정답 해설마다 근거 링크(GenRank.com 가게 `/e/`·질문 `/q/` 페이지), 측정 주차·방법론 버전, 그 동네·업종 주간 정리 페이지로 이동
-- 성적통지표: 원점수·등급, 오답 노트, 성적표 이미지 저장, 공유, 다음 회차 알림(.ics), 우리 가게 검진으로 연결
+- 정답 가게마다 **네이버 지도·카카오맵에서 바로 찾기**와 GenRank.com 가게 원자료, 보기에 나온 가게마다 원자료 링크
+- 첫 화면 HTML에 전국판 1번 문제와 정답·해설을 미리 넣어 둠(스크립트가 늦거나 꺼져도 실제 문제가 보임)
+- 성적통지표: 원점수·등급, **그 동네에서 AI 한 곳에만 나온 가게 비율**(예: 대구 수성구 706곳 중 83.6%), 오답 노트, 성적표 이미지 저장, 공유, 다음 회차 알림(.ics), 우리 가게 검진으로 연결
+
+## 풀고 나서 바로 할 일 — AI가 함께 고른 반나절 코스 (`/course/{지역}/`)
+
+- 이번 주 그 동네에서 **가장 많은 AI가 함께 꼽은 가게**를 업종별로 하나씩 골라 11:30 점심 → 13:00 카페 → 14:30 들를 곳(꽃집·사진관 등) 순서로 엮음
+- GenRank.com 데이터 + **지도**(구글 지도 걷는 경로, 정거장마다 네이버 지도·카카오맵) + **일정**(이번 주 토요일 `course.ics`)을 엮은 화면, 정거장마다 AI 몇 곳이 추천했는지·추천한 AI·최근 4주 추천 횟수·그 가게를 소개한 AI 답변 한 문장·GenRank.com 원자료
+- 75개 지역 코스 페이지를 매주 정적 HTML로 생성(sitemap 포함), 전국판 성적표에는 이번 주 AI 의견이 가장 많이 모인 동네의 코스
+- 지도 위치는 가게 이름 검색 결과이므로 같은 이름의 다른 지점이 잡힐 수 있음을 화면에 안내
 - 응시 기록은 브라우저(localStorage)에만 저장, 서버 없음
 
 ## AI 노출 건강검진 (`/check/`, 부가 기능)
@@ -79,7 +88,7 @@
 GitHub Actions (매일)            GitHub Pages (정적)
 scripts/fetch.py  ──JSON──▶  docs/data/r/{지역}/{업종}.json  ──▶  docs/app.js (브라우저)
 scripts/build_pages.py ──▶  docs/r/**/index.html, docs/index.html 소견, sitemap.xml
-scripts/build_quiz.py  ──▶  docs/data/quiz/{지역}.json, all.json (주간 모의고사)  ──▶  docs/quiz.js
+scripts/build_quiz.py  ──▶  docs/data/quiz/{지역}.json, all.json (주간 모의고사), docs/course/{지역}/ (탐방 코스·course.ics), 첫 화면 1번 문제  ──▶  docs/quiz.js
    │  Authorization: Bearer (Secret)
    ▼
 GenRank.com API v2
