@@ -176,7 +176,7 @@ def leaf_page(idx, slug, r, leaf, it, siblings, others):
     url = f"{SITE}r/{slug}/{leaf}/"
     qurl = f"{GR}/q/{it['slug']}"
     curl = f"{GR}/c/{leaf}/r/{slug}"
-    app = f"{root}?{urllib.parse.urlencode({'r': slug, 'c': leaf})}"
+    app = f"{root}check/?{urllib.parse.urlencode({'r': slug, 'c': leaf})}"
     shown = [e for e in lst if e["by"]][:15]
     one = sum(1 for e in lst if len(e["by"]) == 1)
     rec = sum(1 for e in lst if e["by"])
@@ -192,6 +192,7 @@ def leaf_page(idx, slug, r, leaf, it, siblings, others):
     h.append(f'<p class="lead">손님이 AI에게 <b>“{E(q)}”</b>라고 물었을 때 이번 주 AI {n}곳({E(" · ".join(MODEL.get(m["id"], m["name"]) for m in ok))})이 '
              f'답변에 올린 가게입니다. <a href="{E(qurl)}" target="_blank" rel="noopener">GenRank.com에서 이 질문 보기 ↗</a></p>')
     h.append(f'<p class="cta-row"><a class="btn-primary btn-link" href="{E(app)}">우리 가게 검진 받기</a>'
+             f'<a class="btn" href="{root}?s={E(slug)}">{E(region)} 동네 AI 모의고사</a>'
              f'<a class="btn" href="{E(curl)}" target="_blank" rel="noopener">GenRank.com {E(leafname)} 지역 순위 ↗</a></p>')
     # 소견
     notes = []
@@ -262,7 +263,7 @@ def region_page(idx, slug, r, rows):
     for leaf, nm, info in rows:
         h.append(f'<tr><td><a href="{E(leaf)}/">{E(nm)}</a></td><td class="num">{info["rec"]}곳</td>'
                  f'<td>{E(info["top"] or "—")}{f" <small class=mute>(AI {info["topn"]}곳)</small>" if info["top"] else ""}</td></tr>')
-    h.append(f'</tbody></table><p class="cta-row"><a class="btn-primary btn-link" href="{root}?{urllib.parse.urlencode({"r": slug})}">{E(region)} 가게 검진 받기</a></p></article>')
+    h.append(f'</tbody></table><p class="cta-row"><a class="btn-primary btn-link" href="{root}check/?{urllib.parse.urlencode({"r": slug})}">{E(region)} 가게 검진 받기</a> <a class="btn" href="{root}?{urllib.parse.urlencode({"s": slug})}">{E(region)} 모의고사 풀기</a></p></article>')
     desc = f"{region} 카페·식당·미용실 등 {len(rows)}개 업종에서 AI가 추천하는 가게를 매주 정리합니다. 출처: GenRank.com"
     page(os.path.join(DOCS, "r", slug, "index.html"), title=f"{region} 업종별 AI 추천 검진 | AI 노출 건강검진", desc=desc, url=url,
          root=root, src=f"{GR}/r", body="\n".join(h), ld={"@context": "https://schema.org", "@type": "CollectionPage", "name": f"{region} 업종별 AI 추천", "url": url})
@@ -356,7 +357,7 @@ def main():
     for slug, r in regs:
         for leaf in r["leaves"]:
             by_leaf[leaf].append((slug, region_label(r)))
-    urls = [SITE, f"{SITE}r/"]
+    urls = [SITE, f"{SITE}check/", f"{SITE}r/"]
     for slug, r in regs:
         rows = []
         for leaf in r["leaves"]:
