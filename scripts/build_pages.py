@@ -263,7 +263,7 @@ def region_page(idx, slug, r, rows):
     for leaf, nm, info in rows:
         h.append(f'<tr><td><a href="{E(leaf)}/">{E(nm)}</a></td><td class="num">{info["rec"]}곳</td>'
                  f'<td>{E(info["top"] or "—")}{f" <small class=mute>(AI {info["topn"]}곳)</small>" if info["top"] else ""}</td></tr>')
-    h.append(f'</tbody></table><p class="cta-row"><a class="btn-primary btn-link" href="{root}check/?{urllib.parse.urlencode({"r": slug})}">{E(region)} 가게 검진 받기</a> <a class="btn" href="{root}?{urllib.parse.urlencode({"s": slug})}">{E(region)} 모의고사 풀기</a></p></article>')
+    h.append(f'</tbody></table><p class="cta-row"><a class="btn-primary btn-link" href="{root}check/?{urllib.parse.urlencode({"r": slug})}">{E(region)} 가게 검진 받기</a> <a class="btn" href="{root}?{urllib.parse.urlencode({"s": slug})}">{E(region)} 모의고사 풀기</a> <a class="btn" href="{root}course/{E(slug)}/">AI가 함께 고른 반나절 코스</a></p></article>')
     desc = f"{region} 카페·식당·미용실 등 {len(rows)}개 업종에서 AI가 추천하는 가게를 매주 정리합니다. 출처: GenRank.com"
     page(os.path.join(DOCS, "r", slug, "index.html"), title=f"{region} 업종별 AI 추천 검진 | AI 노출 건강검진", desc=desc, url=url,
          root=root, src=f"{GR}/r", body="\n".join(h), ld={"@context": "https://schema.org", "@type": "CollectionPage", "name": f"{region} 업종별 AI 추천", "url": url})

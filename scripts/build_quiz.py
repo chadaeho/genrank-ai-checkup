@@ -7,12 +7,16 @@ import json
 import os
 import random
 import re
+import shutil
 import sys
 import urllib.parse
 from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_pages import MODEL, region_label, slugify, src_label  # noqa: E402
+from build_pages import HEAD, FOOT, MODEL, SITE, region_label, slugify, src_label  # noqa: E402
+import html  # noqa: E402
+from datetime import timedelta  # noqa: E402
+E = html.escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "docs", "data")
@@ -64,6 +68,13 @@ class Item:
         s = (self.it.get("slugs") or {}).get(eid) or f"{slugify(self.names.get(eid, ''))}-{self.slug}"
         return f"{GR}/e/{urllib.parse.quote(s)}"
 
+    def shop(self, eid):
+        """정답 가게: GenRank.com 원자료와 지도 검색 주소"""
+        name = self.names.get(eid, "")
+        q = urllib.parse.quote(f"{self.region} {name}")
+        return {"name": name, "gr": self.eurl(eid), "naver": f"https://map.naver.com/p/search/{q}",
+                "kakao": f"https://map.kakao.com/?q={q}"}
+
     def base(self):
         return {"region": self.region, "rslug": self.slug, "leaf": self.leaf, "leafname": self.leafname,
                 "ask": self.it["q"], "week": self.it.get("week"), "mv": self.it.get("mv"), "n": len(self.ok),
@@ -76,11 +87,13 @@ def pick_others(rng, pool, k, exclude):
     return pool[:k]
 
 
-def finish(rng, q, correct, wrong):
+def finish(rng, q, correct, wrong, urls=None):
     opts = [correct] + wrong
     rng.shuffle(opts)
     q["options"] = opts
     q["answer"] = opts.index(correct)
+    if urls:  # 보기마다 GenRank.com 원자료
+        q["olinks"] = [urls.get(o) for o in opts]
     return q
 
 
@@ -96,14 +109,15 @@ def t_most(rng, x):
     low = [e for e, b in x.hits.items() if len(b) <= 1 and x.names.get(e)]
     if len(low) < 3:
         return None
-    wrong = [x.names[e] for e in pick_others(rng, low, 3, {top})]
+    we = pick_others(rng, low, 3, {top})
+    wrong = [x.names[e] for e in we]
     q = x.base()
     q.update({"type": "most", "tag": "가장 많이 고른 곳",
               "prompt": f"손님이 AI에게 “{x.it['q']}”라고 물었습니다. 이번 주 AI {len(x.ok)}곳 가운데 가장 많은 AI가 추천한 가게는?",
               "explain": f"{x.names[top]} — AI {len(by)}곳이 추천했습니다(" + ", ".join(f"{mname(m, x.it['models'])} {r}번째" for m, r in by.items()) +
                          "). 나머지 보기의 가게는 AI 1곳만 추천했습니다.",
-              "links": [[f"{x.names[top]} (GenRank.com)", x.eurl(top)]]})
-    return finish(rng, q, x.names[top], wrong)
+              "links": [[f"{x.names[top]} (GenRank.com)", x.eurl(top)]], "shop": x.shop(top)})
+    return finish(rng, q, x.names[top], wrong, {x.names[e]: x.eurl(e) for e in [top] + we})
 
 
 def t_only(rng, x):
@@ -130,7 +144,7 @@ def t_only(rng, x):
               "prompt": f"“{x.it['q']}” — {J(name, ('을', '를'))} 추천한 AI는 {len(x.ok)}곳 중 단 한 곳뿐이었습니다. 어느 AI일까요?",
               "explain": f"{mname(mid, x.it['models'])}만 {J(name, ('을', '를'))} {rank}번째로 추천했습니다. 이번 주 AI가 꼽은 가게 대부분이 이렇게 AI 한 곳에만 나옵니다.",
               "reveal_quote": [mname(mid, x.it["models"]), say] if say and "|" not in say else None,
-              "links": [[f"{name} (GenRank.com)", x.eurl(e)]]})
+              "links": [[f"{name} (GenRank.com)", x.eurl(e)]], "shop": x.shop(e)})
     return finish(rng, q, mname(mid, x.it["models"]), wrong)
 
 
@@ -147,6 +161,7 @@ def t_blank(rng, x):
     mid, e, s = rng.choice(rows)
     name = x.names[e]
     others = [x.names[o] for o in x.hits if o != e and x.names.get(o) and x.names[o] not in s and name not in x.names[o]]
+    byname = {x.names[o]: x.eurl(o) for o in x.hits if x.names.get(o)}
     wrong = pick_others(rng, others, 3, {name})
     if len(wrong) < 3:
         return None
@@ -156,8 +171,8 @@ def t_blank(rng, x):
               "prompt": f"다음은 이번 주 {J(mname(mid, x.it['models']), ('이', '가'))} “{x.it['q']}”에 답한 문장입니다. 빈칸에 들어갈 가게는?",
               "quote": [mname(mid, x.it["models"]), masked],
               "explain": f"정답은 {name}. AI는 답변에 이렇게 가게를 소개했습니다 — 손님이 읽는 문장이 곧 가게의 첫인상입니다.",
-              "links": [[f"{name} (GenRank.com)", x.eurl(e)], ["답변 원문 (GenRank.com)", x.qurl]]})
-    return finish(rng, q, name, wrong)
+              "links": [[f"{name} (GenRank.com)", x.eurl(e)], ["답변 원문 (GenRank.com)", x.qurl]], "shop": x.shop(e)})
+    return finish(rng, q, name, wrong, byname)
 
 
 ALL_LABELS = ["네이버 지도·플레이스", "네이버 블로그", "네이버 카페", "당근", "인스타그램", "유튜브", "카카오맵·카카오 채널",
@@ -204,7 +219,7 @@ def t_count(rng, x):
     q.update({"type": "count", "tag": "추천한 AI 수",
               "prompt": f"“{x.it['q']}” — {J(name, ('을', '를'))} 추천한 AI는 {len(x.ok)}곳 중 몇 곳일까요?",
               "explain": f"{len(x.ok)}곳 중 {h}곳(" + ", ".join(mname(m, x.it["models"]) for m in b) + f"). 최근 4주 동안에는 모두 {x.m4.get(e, 0)}번 추천됐습니다.",
-              "links": [[f"{name} (GenRank.com)", x.eurl(e)]]})
+              "links": [[f"{name} (GenRank.com)", x.eurl(e)]], "shop": x.shop(e)})
     return finish(rng, q, f"{h}곳", wrong)
 
 
@@ -267,6 +282,189 @@ def build_set(rng, items, neighbors, label):
     return qs[:6]
 
 
+# ---------- 동네 탐방 코스: 이번 주 AI 의견이 가장 많이 모인 가게를 시간 순으로 엮어 지도 경로·일정으로 ----------
+COURSE = [("11:30", "점심", ["places-dining-korean", "places-dining", "places-dining-japanese", "places-dining-chinese", "places-dining-western"]),
+          ("13:00", "커피와 빵", ["places-cafes"]),
+          ("14:30", "들러 갈 곳", ["services-events-florists", "services-events-photography", "places-study-cafes"])]
+
+
+def short_say(x, eid):
+    """그 가게를 소개한 AI 답변 가운데 짧은 한 문장"""
+    best = None
+    for mid in x.ok:
+        say = (x.it["resp"][mid].get("say") or {}).get(eid)
+        if not say or "|" in say:
+            continue
+        t = re.sub(r"\[[^\]]{1,14}\]\s*", "", say.strip())  # [강조 표시 시작] 같은 표시 제거
+        t = re.sub(r"\*\*|__", "", t)
+        t = re.sub(r"^[^:：]{1,40}[:：]\s*", "", t)
+        t = re.split(r"(?<=[.!?])\s", t)[0]
+        if not (12 <= len(t) <= 120) or not re.search(r"(다|요)[.!]?$|\.$", t):
+            continue
+        if re.search(r"\d{2,4}-\d{3,4}-\d{4}|평점|별점|리뷰 \d", t):  # 소개 문장만(연락처·평점 나열 제외)
+            continue
+        if best is None or len(t) < len(best[1]):
+            best = (mname(mid, x.it["models"]), t)
+    return best
+
+
+def make_course(xs):
+    by_leaf = {x.leaf: x for x in xs}
+    stops = []
+    for when, label, cands in COURSE:
+        pick = None
+        for leaf in cands:
+            x = by_leaf.get(leaf)
+            if not x or len(x.ok) < 4 or not x.hits:
+                continue
+            eid, by = max(((e, b) for e, b in x.hits.items() if x.names.get(e)),
+                          key=lambda kv: (len(kv[1]), x.m4.get(kv[0], 0)), default=(None, None))
+            if eid and (pick is None or len(by) > pick[2]):
+                pick = (x, eid, len(by), by)
+        if not pick:
+            continue
+        x, eid, k, by = pick
+        st = x.shop(eid)
+        st.update({"when": when, "label": label, "leaf": x.leaf, "leafname": x.leafname, "k": k, "of": len(x.ok),
+                   "ais": [mname(m, x.it["models"]) for m in by], "m4": x.m4.get(eid, 0), "q": x.qurl, "ask": x.it["q"],
+                   "say": short_say(x, eid)})
+        stops.append(st)
+    if len(stops) < 2:
+        return None
+    region = xs[0].region
+    pts = [urllib.parse.quote(f"{region} {s['name']}") for s in stops]
+    route = (f"https://www.google.com/maps/dir/?api=1&origin={pts[0]}&destination={pts[-1]}&travelmode=walking"
+             + (f"&waypoints={'%7C'.join(pts[1:-1])}" if len(pts) > 2 else ""))
+    return {"slug": xs[0].slug, "region": region, "stops": stops, "route": route, "page": f"course/{xs[0].slug}/",
+            "score": sum(s["k"] for s in stops)}
+
+
+def region_fact(xs):
+    """이 동네 이번 주: AI가 꼽은 가게 가운데 AI 한 곳에만 나온 비율"""
+    tot = one = 0
+    for x in xs:
+        for b in x.hits.values():
+            tot += 1
+            one += len(b) == 1
+    return {"shops": tot, "one": one, "pct": round(one * 100 / tot, 1) if tot else 0, "leaves": len(xs)}
+
+
+def next_sat(week):
+    y, m, d = map(int, week.split("-"))
+    t = date(y, m, d) + timedelta(days=1)
+    while t.weekday() != 5:
+        t += timedelta(days=1)
+    return t
+
+
+def wkfmt(week):
+    return f"{int(week[:4])}. {int(week[5:7])}. {int(week[8:])}."
+
+
+def stop_html(i, st):
+    dots = "".join("●" if j < st["k"] else '<span class="off">●</span>' for j in range(st["of"]))
+    say = ""
+    if st.get("say"):
+        say = f'<blockquote class="c-say">“{E(st["say"][1])}” <cite>— {E(st["say"][0])}</cite></blockquote>'
+    ais = E(", ".join(st["ais"]))
+    return (f'<li class="c-stop"><div class="c-when"><b>{E(st["when"])}</b><span>{E(st["label"])}</span></div>'
+            f'<div class="c-body"><h2>{i}. {E(st["name"])} <small>{E(st["leafname"])}</small></h2>'
+            f'<p class="c-ai"><span class="dots" role="img" aria-label="AI {st["of"]}곳 중 {st["k"]}곳">{dots}</span> '
+            f'AI {st["of"]}곳 중 <b>{st["k"]}곳</b>이 추천({ais}) · 최근 4주 {st["m4"]}번</p>{say}'
+            f'<p class="c-links"><a class="btn" href="{E(st["naver"])}" target="_blank" rel="noopener">네이버 지도</a> '
+            f'<a class="btn" href="{E(st["kakao"])}" target="_blank" rel="noopener">카카오맵</a> '
+            f'<a href="{E(st["gr"])}" target="_blank" rel="noopener">GenRank.com 가게 원자료 ↗</a> '
+            f'<span>· 질문 “<a href="{E(st["q"])}" target="_blank" rel="noopener">{E(st["ask"])}</a>”</span></p></div></li>')
+
+
+def course_page(c, fact, week, kno):
+    slug, region = c["slug"], c["region"]
+    root = "../../"
+    url = f"{SITE}course/{slug}/"
+    sat = next_sat(week)
+    wk = wkfmt(week)
+    rows = "".join(stop_html(i, st) for i, st in enumerate(c["stops"], 1))
+    stops_txt = " → ".join(s["name"] for s in c["stops"])
+    body = (f'<nav class="crumbs"><a href="{root}">동네 AI 모의고사</a> › <a href="{root}r/{E(slug)}/">{E(region)}</a> › 탐방 코스</nav>'
+            f'<article class="paper static-paper course">'
+            f'<p class="exam-kicker">제{kno}회 동네 AI 모의고사 부록 · {E(wk)} 주 측정</p>'
+            f'<h1 class="static-h1">{E(region)}<br><em>AI가 함께 고른 반나절 코스</em></h1>'
+            f'<p class="lead">이번 주 {E(region)}에서 손님이 AI 6곳에 업종별 추천을 물었을 때, <b>가장 많은 AI가 함께 꼽은 가게</b>만 골라 '
+            f'점심 → 커피 → 들를 곳 순서로 엮었습니다. 이 동네 AI 추천 가게 {fact["shops"]:,}곳 가운데 <b>{fact["pct"]}%는 AI 한 곳에만</b> '
+            f'나왔으니, 여러 AI가 겹쳐 고른 곳은 드뭅니다.</p>'
+            f'<ol class="c-list">{rows}</ol>'
+            f'<div class="c-act"><a class="btn-primary btn-link" href="{E(c["route"])}" target="_blank" rel="noopener">걷는 경로를 지도로 열기</a> '
+            f'<a class="btn" href="course.ics" download>{sat.month}월 {sat.day}일(토) 일정에 넣기</a> '
+            f'<a class="btn" href="{root}?s={E(slug)}">{E(region)} 모의고사 풀기</a></div>'
+            f'<p class="note">경로: {E(stops_txt)} — 지도는 가게 이름으로 검색한 위치이므로 같은 이름의 다른 지점이 잡히면 바로잡아 주십시오. '
+            f'영업시간은 가게에 확인하십시오.<br>출처: GenRank.com {E(wk)} 주 측정 · AI 추천 수는 이 사이트가 측정 답변을 직접 센 값이며 '
+            f'GenRank.com 공식 지수·순위나 가게 보증이 아닙니다.</p></article>')
+    head = (HEAD.replace('<span class="cross" aria-hidden="true"></span>AI 노출 건강검진', '<span class="ring" aria-hidden="true"></span>동네 AI 모의고사')
+            .replace('<body class="static">', '<body class="static mock">'))
+    title = f"{region} AI 동네 탐방 코스 — 이번 주 AI들이 함께 고른 가게 | 동네 AI 모의고사"
+    desc = f"{region} 이번 주 AI 6곳이 함께 추천한 가게로 만든 반나절 코스: {stops_txt}. 지도 경로·일정 추가. 출처: GenRank.com"
+    ld = {"@context": "https://schema.org", "@type": "TouristTrip", "name": f"{region} AI 동네 탐방 코스", "url": url, "isBasedOn": GR,
+          "itinerary": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i, "name": s["name"], "url": s["gr"]}
+                                                                for i, s in enumerate(c["stops"], 1)]}}
+    d = os.path.join(ROOT, "docs", "course", slug)
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+        f.write(head.format(title=E(title), desc=E(desc), url=E(url), site=SITE, root=root, src=E(f"{GR}/r"),
+                            ld=json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")))
+        f.write(body)
+        f.write(FOOT)
+    ds = sat.strftime("%Y%m%d")
+    desc_ics = " → ".join(f"{s['when']} {s['name']}" for s in c["stops"]) + f"\\n경로: {c['route']}\\n출처: GenRank.com"
+    ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//dongne-ai-mock//KO", "BEGIN:VEVENT", f"UID:course-{slug}-{ds}@genrank-ai-checkup",
+           f"DTSTAMP:{ds}T000000Z", f"DTSTART;TZID=Asia/Seoul:{ds}T113000", f"DTEND;TZID=Asia/Seoul:{ds}T160000",
+           f"SUMMARY:{region} AI 동네 탐방 코스", f"LOCATION:{region} {c['stops'][0]['name']}", f"DESCRIPTION:{desc_ics}", f"URL:{url}",
+           "END:VEVENT", "END:VCALENDAR"]
+    with open(os.path.join(d, "course.ics"), "w", encoding="utf-8", newline="") as f:
+        f.write("\r\n".join(ics) + "\r\n")
+    return url
+
+
+NUMS = ["①", "②", "③", "④", "⑤"]
+
+
+def prerender(qset, week, kno):
+    """첫 화면 HTML에 1번 문제와 정답·해설을 미리 넣음 — 스크립트가 늦거나 꺼져도 실제 문제가 보이게"""
+    q = qset["questions"][0]
+    wk = wkfmt(week)
+    quote = ""
+    if q.get("quote"):
+        quote = f'<figure class="jimun"><figcaption>{E(q["quote"][0])}의 이번 주 답변</figcaption><blockquote>{E(q["quote"][1])}</blockquote></figure>'
+    opts = "".join(f'<li><button class="opt" data-j="{j}" disabled><span class="on">{NUMS[j]}</span>{E(o)}</button></li>' for j, o in enumerate(q["options"]))
+    links = " · ".join(f'<a href="{E(u)}" target="_blank" rel="noopener">{E(t)} ↗</a>' for t, u in q["links"])
+    stage = (f'<article class="qbox pre" data-type="{E(q["type"])}"><div class="qno"><b>1.</b><span class="qtag">{E(q["tag"])}</span>'
+             f'<span class="qwhere">{E(q["region"])} · {E(q["leafname"])}</span></div><p class="qtext">{E(q["prompt"])}</p>{quote}<ol class="opts">{opts}</ol>'
+             f'<details class="pre-ans"><summary>정답과 해설 보기</summary><p class="verdict-line">정답 {NUMS[q["answer"]]} {E(q["options"][q["answer"]])}</p>'
+             f'<p>{E(q["explain"])}</p><p class="ev">근거: {links}<br>출처: GenRank.com · {E(wk)} 주 측정 · 질문 “<a href="{E(q["src"])}" '
+             f'target="_blank" rel="noopener">{E(q["ask"])}</a>”</p></details></article>')
+    omr = "".join(f'<li data-k="{k}"{" class=now" if k == 0 else ""}><span class="omr-n">{k + 1}</span>'
+                  + "".join(f'<span class="bub" data-j="{j}">{j + 1}</span>' for j in range(len(qq["options"]))) + "</li>"
+                  for k, qq in enumerate(qset["questions"]))
+    ip = os.path.join(ROOT, "docs", "index.html")
+    h = open(ip, encoding="utf-8").read()
+    h = re.sub(r"<!--Q1-->.*?<!--/Q1-->", lambda m: "<!--Q1-->" + stage + "<!--/Q1-->", h, count=1, flags=re.S)
+    h = re.sub(r'(<ol class="omr" id="omr"[^>]*>).*?(</ol>)', lambda m: m.group(1) + omr + m.group(2), h, count=1, flags=re.S)
+    h = re.sub(r'(<p class="exam-kicker" id="kicker">).*?(</p>)', lambda m: m.group(1) + f"제{kno}회 동네 AI 모의고사 · {wk} 주 측정으로 출제" + m.group(2), h, count=1, flags=re.S)
+    h = re.sub(r'(<span id="sheet-meta">).*?(</span>)', lambda m: m.group(1) + f"{E(qset['region'])} · {len(qset['questions'])}문항" + m.group(2), h, count=1, flags=re.S)
+    open(ip, "w", encoding="utf-8").write(h)
+
+
+def add_sitemap(urls):
+    sp = os.path.join(ROOT, "docs", "sitemap.xml")
+    if not os.path.exists(sp):
+        return
+    s = open(sp, encoding="utf-8").read()
+    s = re.sub(r"<url><loc>[^<]*/course/[^<]*</loc>.*?</url>\n", "", s)
+    m = re.search(r"<lastmod>([^<]+)</lastmod>", s)
+    lm = m.group(1) if m else date.today().isoformat()
+    add = "".join(f"<url><loc>{E(u)}</loc><lastmod>{lm}</lastmod></url>\n" for u in urls)
+    open(sp, "w", encoding="utf-8").write(s.replace("</urlset>", add + "</urlset>"))
+
+
 def main():
     idx = json.load(open(os.path.join(DATA, "index.json"), encoding="utf-8"))
     leaves = idx["leaves"]
@@ -286,13 +484,22 @@ def main():
             os.remove(os.path.join(OUT, f))
     flat = [x for xs in items.values() for x in xs]
     meta = {"week": week, "round": kno, "source": "GenRank.com", "sets": []}
+    cdir = os.path.join(ROOT, "docs", "course")
+    if os.path.isdir(cdir):
+        shutil.rmtree(cdir)
+    courses, curls = {}, []
     for slug, xs in sorted(items.items()):
         rng = random.Random(f"{week}:{slug}")
         same_parent = [y for y in flat if y.r.get("parent") == xs[0].r.get("parent") or y.r.get("level") == "sido"]
         qs = build_set(rng, xs, same_parent or flat, xs[0].region)
         if len(qs) < 4:
             continue
-        json.dump({"week": week, "round": kno, "region": xs[0].region, "slug": slug, "questions": qs},
+        fact = region_fact(xs)
+        c = make_course(xs)
+        if c:
+            courses[slug] = c
+            curls.append(course_page(c, fact, week, kno))
+        json.dump({"week": week, "round": kno, "region": xs[0].region, "slug": slug, "questions": qs, "fact": fact, "course": c},
                   open(os.path.join(OUT, f"{slug}.json"), "w", encoding="utf-8"), ensure_ascii=False)
         meta["sets"].append({"slug": slug, "region": xs[0].region, "parent": xs[0].r.get("parent"), "level": xs[0].r.get("level"), "n": len(qs)})
     # 전국판: 문제마다 다른 지역
@@ -319,15 +526,18 @@ def main():
             if q:
                 qs.append(q)
                 break
-    json.dump({"week": week, "round": kno, "region": "전국", "slug": "all", "questions": qs[:6]},
-              open(os.path.join(OUT, "all.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    best = max(courses.values(), key=lambda c: (c["score"], len(c["stops"])), default=None)
+    allset = {"week": week, "round": kno, "region": "전국", "slug": "all", "questions": qs[:6], "course": best}
+    json.dump(allset, open(os.path.join(OUT, "all.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    prerender(allset, week, kno)
+    add_sitemap(curls)
     json.dump(meta, open(os.path.join(OUT, "index.json"), "w", encoding="utf-8"), ensure_ascii=False)
     kinds = {}
     for f in os.listdir(OUT):
         if f.endswith(".json") and f != "index.json":
             for q in json.load(open(os.path.join(OUT, f), encoding="utf-8"))["questions"]:
                 kinds[q["type"]] = kinds.get(q["type"], 0) + 1
-    print(f"week {week} round {kno} · sets {len(meta['sets'])}+전국 · types {kinds}")
+    print(f"week {week} round {kno} · sets {len(meta['sets'])}+전국 · types {kinds} · courses {len(curls)}")
 
 
 if __name__ == "__main__":
