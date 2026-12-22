@@ -192,3 +192,79 @@ blockquote.quote{margin:0}
 .static .sec h2 .no{font-family:var(--serif);color:var(--red);font-weight:900}
 .static .sec h2 small{margin-left:auto}
 .hrow .bar{display:block;height:100%;background:var(--blue)}
+
+/* ===== 동네 AI 모의고사 ===== */
+.mock{--omr:#e05a6f;--pen:#d0021b;--ivory:#fffdf6;background:#efece3}
+.mock .top{background:var(--ivory)}
+.ring{width:22px;height:22px;border-radius:50%;border:4px solid var(--pen);flex:none}
+.exam{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:clamp(18px,3.5vw,44px);align-items:start}
+.exam-kicker{display:inline-block;margin:0 0 12px;padding:4px 10px;border:1px solid var(--pen);color:var(--pen);border-radius:3px;font-size:13px;font-weight:700}
+.exam h1{font-size:clamp(28px,4vw,44px)}
+.exam h1 em{color:var(--pen)}
+.exam-lead{color:var(--ink2);font-size:17px;margin:0 0 18px}
+.exam-region{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px;max-width:360px}
+.exam-region select{padding:12px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;font-size:16px}
+.exam-record{margin:12px 0 0;font-size:14px;color:var(--ink2);border-left:3px solid var(--omr);padding-left:10px}
+.paper-sheet{background:var(--ivory);border:1px solid #d8d2c2;box-shadow:0 22px 40px -28px rgba(27,31,36,.45);padding:0 clamp(14px,2.6vw,26px) 22px;position:relative}
+.sheet-band{display:flex;justify-content:space-between;gap:10px;border-bottom:3px double var(--ink);padding:16px 0 10px;font-family:var(--serif);font-weight:900;font-size:19px}
+.sheet-band span:last-child{font-family:var(--sans);font-weight:500;font-size:13px;color:var(--mute);align-self:flex-end}
+/* OMR 답안 띠 */
+.omr{list-style:none;margin:12px 0 4px;padding:8px;display:flex;flex-wrap:wrap;gap:6px 14px;border:1.5px solid var(--omr);background:#fff7f8}
+.omr li{display:flex;align-items:center;gap:4px;position:relative;padding:2px 4px}
+.omr li.now{outline:2px dashed var(--omr);outline-offset:1px}
+.omr-n{font-weight:800;font-size:13px;color:var(--omr);width:16px;text-align:right;margin-right:2px}
+.bub{width:15px;height:20px;border:1.5px solid var(--omr);border-radius:50%;font-size:9px;line-height:17px;text-align:center;color:var(--omr)}
+.bub.fill{background:#1b1f24;border-color:#1b1f24;color:#1b1f24}
+.omr li.right::after,.omr li.wrong::after{content:"";position:absolute;left:-2px;top:-6px;width:26px;height:30px;pointer-events:none}
+.omr li.right::after{border:3px solid var(--pen);border-radius:50%}
+.omr li.wrong::after{border-left:3px solid var(--pen);transform:rotate(38deg);left:12px;top:-8px}
+/* 문항 */
+.qbox{padding:14px 0 4px;position:relative}
+.qno{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin-bottom:6px}
+.qno b{font-family:var(--serif);font-size:24px}
+.qtag{font-size:12px;font-weight:700;color:#fff;background:var(--ink);padding:2px 8px;border-radius:3px}
+.qwhere{font-size:13px;color:var(--mute)}
+.qtext{font-size:18px;font-weight:600;line-height:1.65;margin:0 0 12px}
+.jimun{margin:0 0 14px;border:1px solid var(--ink);padding:10px 14px;background:#fff}
+.jimun figcaption{font-size:12px;color:var(--mute);margin-bottom:4px}
+.jimun blockquote{margin:0;font-family:var(--serif);font-size:15px;line-height:1.75}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.opt{width:100%;text-align:left;display:flex;gap:10px;align-items:baseline;padding:12px 14px;border:1px solid #cfc8b6;border-radius:4px;background:#fff;cursor:pointer;font-size:16px;position:relative}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt .on{font-size:18px;flex:none}
+.opt:disabled{cursor:default;color:var(--ink2)}
+.opt.ans{border-color:var(--pen);color:var(--ink);font-weight:700;background:#fff5f6}
+.opt.ans .on{color:var(--pen);border-radius:50%;box-shadow:0 0 0 3px var(--pen);background:#fff}
+.opt.miss{text-decoration:line-through;text-decoration-color:var(--pen);text-decoration-thickness:2px}
+.qbox.is-right .qno b,.qbox.is-wrong .qno b{position:relative}
+.qbox.is-right .qno b::after{content:"";position:absolute;left:-10px;top:-6px;width:40px;height:40px;border:3px solid var(--pen);border-radius:50%}
+.qbox.is-wrong .qno b::after{content:"";position:absolute;left:8px;top:-8px;height:44px;border-left:3px solid var(--pen);transform:rotate(35deg)}
+.kaisetsu{margin-top:14px;padding:12px 14px;border-top:2px solid var(--ink);background:#faf7ee}
+.kaisetsu p{margin:0 0 8px}
+.verdict-line{font-weight:800;color:var(--pen)}
+.ev{font-size:13px;color:var(--ink2)}
+.next-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.next-row .btn-primary{width:auto;padding:12px 20px;font-size:16px;background:var(--ink)}
+.next-row .btn{text-decoration:none;color:var(--ink)}
+/* 성적통지표 */
+.seongjeok{padding:16px 0 4px}
+.sj-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-family:var(--serif);font-weight:900;font-size:18px;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.sj-head span:last-child{font-family:var(--sans);font-size:13px;font-weight:500;color:var(--mute)}
+.sj{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+.sj th,.sj td{border:1px solid var(--omr);padding:8px;text-align:center}
+.sj th{background:#fff1f3;font-weight:700;font-size:13px}
+.sj .grade b{font-family:var(--serif);font-size:30px;color:var(--pen)}
+.sj-title{font-family:var(--serif);font-size:20px;font-weight:900;margin:6px 0 10px}
+.sj-why{color:var(--ink2)}
+.odap{margin:10px 0;border:1px dashed #cfc8b6;padding:8px 12px;background:#fff}
+.odap summary{cursor:pointer;font-weight:700}
+.odap li{margin:8px 0;font-size:14px}
+.sj-more{margin-top:14px;font-size:15px}.sj-more ul{margin:4px 0 0;padding-left:18px}
+.mock .findings{background:var(--ivory)}
+.back-mock{margin:24px 0 0;font-size:14px}
+@media (max-width:820px){
+  .exam{grid-template-columns:1fr}
+  .exam h1 br{display:none}
+  .qtext{font-size:17px}
+  .omr{gap:6px 10px}
+}

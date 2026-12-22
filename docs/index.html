@@ -3,74 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI 노출 건강검진 — 우리 가게는 AI 눈에 보일까</title>
-<meta name="description" content="손님이 AI에게 '동네 카페 추천해 줘'라고 물을 때 우리 가게가 나오는지, AI가 어떤 자료를 보고 추천하는지 건강검진 결과통보서로 알려 드립니다. 출처: GenRank.com">
-<meta property="og:title" content="AI 노출 건강검진 결과통보서">
-<meta property="og:description" content="우리 가게는 AI 눈에 보일까? 6개 AI의 추천 답변을 검진합니다. 출처: GenRank.com">
+<title>동네 AI 모의고사 — AI는 우리 동네 어디를 추천했을까</title>
+<meta name="description" content="손님이 ChatGPT·네이버 AI 브리핑·구글 AI 개요 등 AI 6곳에 이번 주 실제로 물은 추천 답변으로 내는 6문제 모의고사. 매주 새 회차, 75개 지역. 출처: GenRank.com">
+<link rel="canonical" href="https://chadaeho.github.io/genrank-ai-checkup/">
+<meta property="og:title" content="동네 AI 모의고사 — AI는 우리 동네 어디를 추천했을까">
+<meta property="og:description" content="이번 주 AI 6곳의 실제 추천 답변으로 낸 6문제. 내 점수는 몇 등급? 출처: GenRank.com">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://chadaeho.github.io/genrank-ai-checkup/">
-<meta property="og:image" content="https://chadaeho.github.io/genrank-ai-checkup/og.png">
+<meta property="og:image" content="https://chadaeho.github.io/genrank-ai-checkup/og-mock.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23c8102e'/%3E%3Cpath d='M28 14h8v14h14v8H36v14h-8V36H14v-8h14z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23d0021b' stroke-width='7'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;900&display=swap">
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Quiz","name":"동네 AI 모의고사","about":"동네 가게에 대한 AI 추천 답변","educationalUse":"매주 새 회차","isBasedOn":"https://www.genrank.com/ko-kr","url":"https://chadaeho.github.io/genrank-ai-checkup/"}</script>
 </head>
-<body>
+<body class="mock">
 <header class="top">
-  <a class="brand" href="./"><span class="cross" aria-hidden="true"></span>AI 노출 건강검진</a>
+  <a class="brand" href="./"><span class="ring" aria-hidden="true"></span>동네 AI 모의고사</a>
   <span class="top-src">출처: <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">GenRank.com</a></span>
 </header>
 
 <main>
-  <!-- 접수(문진표) -->
-  <section id="intake" class="intake">
-    <div class="intake-hero">
-      <p class="eyebrow">동네 가게를 위한 AI 검색 건강검진</p>
-      <h1>손님이 AI에게<br><em>“우리 동네<br>카페 추천해 줘”</em><br>라고 물었습니다.<br>우리 가게는 나올까요?</h1>
-      <p class="lead">ChatGPT·네이버 AI 브리핑·구글 AI 개요 등 6개 AI가 이번 주 실제로 내놓은 추천 답변을 검사해, 우리 가게가 보이는지, AI가 어떤 자료를 보고 추천하는지 <b>건강검진 결과통보서</b>로 알려 드립니다.</p>
-      <ul class="facts" id="coverage"></ul>
+  <section class="exam" aria-labelledby="exam-title">
+    <div class="exam-head">
+      <p class="exam-kicker" id="kicker">제○회 동네 AI 모의고사 · 이번 주 출제</p>
+      <h1 id="exam-title">AI는 우리 동네 <br><em>어디를 추천했을까</em></h1>
+      <p class="exam-lead">손님이 ChatGPT·네이버 AI·구글 AI 등 <b>AI 6곳</b>에 이번 주 실제로 물은 추천 답변으로 낸 <b>6문제</b>입니다. 1분이면 끝납니다.</p>
+      <label class="exam-region">응시 지역
+        <select id="region" aria-label="응시 지역"><option value="all">전국</option></select>
+      </label>
+      <p class="exam-record" id="record" hidden></p>
     </div>
 
-    <form id="form" class="sheet questionnaire" autocomplete="off">
-      <div class="sheet-head">
-        <span>문 진 표</span><small>AI 노출 건강검진 접수</small>
-      </div>
-      <label class="q"><span class="qn">1</span><span class="ql">가게가 있는 지역</span>
-        <select id="region" required><option value="">지역을 고르세요</option></select>
-        <span class="region-note">목록에 없는 지역은 아직 GenRank.com 지역 지수가 없는 곳입니다.</span>
-      </label>
-      <label class="q"><span class="qn">2</span><span class="ql">가게 이름 <small>(지점명까지 적으면 더 정확합니다)</small></span>
-        <input id="shop" list="shoplist" placeholder="예: ○○커피 수성못점" maxlength="40">
-        <datalist id="shoplist"></datalist>
-      </label>
-      <label class="q"><span class="qn">3</span><span class="ql">업종</span>
-        <select id="leaf" required><option value="">먼저 지역을 고르세요</option></select>
-      </label>
-      <p class="hint" id="hint" aria-live="polite">가게 이름을 비워 두면 그 동네 업종 전체를 봅니다.</p>
-      <button type="submit" class="btn-primary">검진 받기</button>
-    </form>
+    <div class="paper-sheet" id="sheet">
+      <div class="sheet-band"><span>생활 추천 영역</span><span id="sheet-meta">문제지</span></div>
+      <ol class="omr" id="omr" aria-label="답안지"></ol>
+      <div id="stage" aria-live="polite"><p class="loading">문제지를 나눠 드리는 중입니다…</p></div>
+    </div>
   </section>
 
-  <!-- 결과통보서 -->
-  <section id="report" class="report" aria-live="polite" hidden></section>
-
-  <!-- 이번 주 소견: 전국 질문을 모두 합쳐 센 값(scripts/build_pages.py가 매일 다시 채움) -->
   <section id="findings" class="findings" aria-labelledby="findings-h">
-    <h2 id="findings-h">이번 주 전국 검진 소견 <small>우리 가게를 검진하기 전에 알아 둘 두 가지</small></h2>
+    <h2 id="findings-h">이번 회차 출제 근거 <small>전국 질문을 모두 합쳐 직접 센 값 — 정답의 배경</small></h2>
     <!--FINDINGS--><div class="finding"><h3>① AI 한 곳에만 나온 가게가 80.6%</h3><p>이번 주 전국 1,828개 질문에서 AI가 꼽은 가게 53,868곳 가운데 <b>43,427곳(80.6%)은 AI 한 곳의 답변에만</b> 나왔고, AI 6곳 모두가 꼽은 가게는 <b>128곳(0.24%)</b>뿐입니다. ChatGPT 하나만 물어보고 “우리 가게는 AI에 나온다/안 나온다”고 판단하면 틀리기 쉽습니다. 예: <a href="r/seoul-gangnam/places-cafes/">서울 강남구 카페</a> · <a href="https://www.genrank.com/ko-kr/q/places-cafes--seoul-gangnam" target="_blank" rel="noopener">GenRank.com 원자료 ↗</a></p><div class="hist" aria-label="가게를 꼽은 AI 수별 가게 수"><div class="hrow"><span>AI 1곳</span><span class="b"><span class="bar" style="width:100%"></span></span><span class="ct">43,427곳</span></div><div class="hrow"><span>AI 2곳</span><span class="b"><span class="bar" style="width:16%"></span></span><span class="ct">7,078곳</span></div><div class="hrow"><span>AI 3곳</span><span class="b"><span class="bar" style="width:5%"></span></span><span class="ct">2,148곳</span></div><div class="hrow"><span>AI 4곳</span><span class="b"><span class="bar" style="width:2%"></span></span><span class="ct">779곳</span></div><div class="hrow"><span>AI 5곳</span><span class="b"><span class="bar" style="width:1%"></span></span><span class="ct">308곳</span></div><div class="hrow"><span>AI 6곳</span><span class="b"><span class="bar" style="width:1%"></span></span><span class="ct">128곳</span></div></div></div><div class="finding"><h3>② AI마다 보는 자료가 다릅니다</h3><p>같은 질문에 답하며 각 AI가 가장 자주 인용한 자료입니다. 그래서 처방전은 우리 가게를 <b>빠뜨린 AI가 보는 자료</b>부터 고칩니다.</p><ul class="prefer"><li><b>네이버 AI 브리핑</b> → 네이버 블로그 <span class="mute">(97% 질문에서 인용)</span></li><li><b>네이버 AI 탭</b> → 네이버 지도·플레이스 <span class="mute">(95% 질문에서 인용)</span></li><li><b>ChatGPT</b> → 당근 <span class="mute">(58% 질문에서 인용)</span></li><li><b>Claude</b> → 업종 정보·예약 사이트 <span class="mute">(49% 질문에서 인용)</span></li><li><b>Gemini</b> → 업종 정보·예약 사이트 <span class="mute">(41% 질문에서 인용)</span></li><li><b>구글 AI 개요</b> → 네이버 블로그 <span class="mute">(65% 질문에서 인용)</span></li></ul></div><p class="note">출처: GenRank.com 2026. 12. 20. 주 측정 — 이 사이트가 지역·업종별 질문 결과를 모두 합쳐 직접 센 값이며 GenRank.com 공식 통계가 아닙니다.</p><!--/FINDINGS-->
-    <p class="more">지역·업종별 결과를 바로 보려면 <a href="r/">지역별 AI 추천 검진</a>을 여십시오.</p>
+    <p class="more">문제로 나온 동네·업종의 이번 주 결과는 <a href="r/">지역별 주간 정리</a>에서, 우리 가게는 <a href="check/">AI 노출 건강검진</a>에서 확인할 수 있습니다.</p>
   </section>
-  <noscript><p class="empty">검진 기능은 자바스크립트가 필요합니다. <a href="r/">지역·업종별 정리 페이지</a>는 자바스크립트 없이도 볼 수 있습니다.</p></noscript>
+  <noscript><p class="empty">모의고사는 자바스크립트가 필요합니다. <a href="r/">지역·업종별 주간 정리</a>는 자바스크립트 없이도 볼 수 있습니다.</p></noscript>
 </main>
 
 <footer class="foot">
-  <p><b>출처: GenRank.com (Source: GenRank.com)</b> — AI 추천 답변 주간 측정 데이터(API v2). 이 사이트의 판정·처방은 그 측정값을 그대로 세어 풀어 쓴 자체 안내이며 GenRank.com의 공식 지수·순위나 보증이 아닙니다.</p>
-  <p>GenRank.com 개발·영상 공모전 2027 출품작 · <a href="https://github.com/chadaeho/genrank-ai-checkup" target="_blank" rel="noopener">소스 코드</a></p>
+  <p><b>출처: GenRank.com (Source: GenRank.com)</b> — AI 추천 답변 주간 측정 데이터(API v2). 문제·정답·해설은 그 측정값으로 자동 출제했으며 GenRank.com의 공식 지수·순위나 보증이 아닙니다. 보기에 나온 가게의 우열을 뜻하지 않습니다.</p>
+  <p>GenRank.com 개발·영상 공모전 2027 출품작 · <a href="check/">AI 노출 건강검진</a> · <a href="https://github.com/chadaeho/genrank-ai-checkup" target="_blank" rel="noopener">소스 코드</a></p>
 </footer>
-<script src="app.js"></script>
+<script src="quiz.js"></script>
 </body>
 </html>

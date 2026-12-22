@@ -181,7 +181,7 @@
     const q = new URLSearchParams({ r: slug, c: leaf });
     if (shop) q.set("n", shop);
     if (confirmed) q.set("x", "1");
-    if (push) history.pushState(null, "", "?" + q.toString());
+    if (push) history.pushState(null, "", location.pathname + "?" + q.toString());
     const view = render(it, slug, leaf, shop, confirmed);
     report.innerHTML = view.html;
     bindActions(view);
