@@ -149,7 +149,36 @@ def save(path, obj):
     os.replace(tmp, path)
 
 
+budget = {"cap": None, "start_month": None}
+
+
+def days_left_in_month(now=None):
+    """오늘을 포함해 이번 달(UTC)에 남은 날 수."""
+    now = now or datetime.now(timezone.utc)
+    nxt = (now.replace(day=28) + timedelta(days=4)).replace(day=1)
+    return max((nxt.date() - now.date()).days, 1)
+
+
+def plan_budget(day_left, month_left, days_left):
+    """이번 실행에서 쓸 양 = 월 남은 한도 ÷ 남은 날 수(일 한도 이내).
+    12월 하순처럼 월 한도가 넉넉하면 하루에 많이 받아 빈 지역을 빨리 채우고,
+    월초에는 하루 300여 건씩 나눠 써서 월말까지 매일 갱신이 이어지게 함."""
+    override = os.environ.get("GENRANK_DAILY_BUDGET")
+    caps = []
+    if override:
+        caps.append(int(override))
+    if month_left is not None:
+        caps.append((month_left - MONTH_RESERVE) // days_left)
+    if day_left is not None:
+        caps.append(day_left - RESERVE)
+    return max(0, min(caps)) if caps else None
+
+
 def low_quota(need):
+    if budget["cap"] is not None and quota["month"] is not None and budget["start_month"] is not None:
+        used = budget["start_month"] - quota["month"]
+        if used + need > budget["cap"]:
+            return f"오늘 예산 {budget['cap']}건 중 {used}건 사용"
     if quota["day"] is not None and quota["day"] - need < RESERVE:
         return f"일일 남은 한도 {quota['day']}"
     if quota["month"] is not None and quota["month"] - need < MONTH_RESERVE:
@@ -235,6 +264,9 @@ def main():
     except QuotaExceeded as e:
         print("한도 소진:", e)
         return 0
+    budget["start_month"] = quota["month"]
+    budget["cap"] = plan_budget(quota["day"], quota["month"], days_left_in_month())
+    print(f"남은 한도 일 {quota['day']} / 월 {quota['month']}, 이번 달 남은 {days_left_in_month()}일 → 오늘 예산 {budget['cap']}건")
     parents = {g["id"]: g for g in regions["regions"]}
     todo = []
     for g in regions["regions"]:
