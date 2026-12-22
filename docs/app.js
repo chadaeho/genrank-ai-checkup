@@ -99,7 +99,12 @@
     }
   }
 
-  const shortSido = (p) => (p ? p.replace(/(특별자치시|특별자치도|특별시|광역시|도)$/, "") + " " : "");
+  const SIDO_SHORT = {
+    "경기도": "경기", "강원도": "강원", "강원특별자치도": "강원", "충청북도": "충북", "충청남도": "충남",
+    "전라북도": "전북", "전북특별자치도": "전북", "전라남도": "전남", "경상북도": "경북", "경상남도": "경남",
+    "제주특별자치도": "제주",
+  };
+  const shortSido = (p) => (p ? (SIDO_SHORT[p] || p.replace(/(특별자치시|특별자치도|특별시|광역시)$/, "")) + " " : "");
   const fmtDate = (d) => { const [y, m, dd] = String(d).split("-"); return y ? `${y}. ${+m}. ${+dd}.` : d; };
 
   async function onRegion() {
