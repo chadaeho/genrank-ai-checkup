@@ -149,7 +149,7 @@ def save(path, obj):
     os.replace(tmp, path)
 
 
-budget = {"cap": None, "start_month": None}
+budget = {"cap": None, "start_day": None}
 
 
 def days_left_in_month(now=None):
@@ -175,8 +175,9 @@ def plan_budget(day_left, month_left, days_left):
 
 
 def low_quota(need):
-    if budget["cap"] is not None and quota["month"] is not None and budget["start_month"] is not None:
-        used = budget["start_month"] - quota["month"]
+    # 사용량은 일 카운터로 셈(월 카운터는 늦게 반영되는 경우가 있어 실제 사용량보다 적게 보임)
+    if budget["cap"] is not None and quota["day"] is not None and budget["start_day"] is not None:
+        used = budget["start_day"] - quota["day"]
         if used + need > budget["cap"]:
             return f"오늘 예산 {budget['cap']}건 중 {used}건 사용"
     if quota["day"] is not None and quota["day"] - need < RESERVE:
@@ -264,7 +265,7 @@ def main():
     except QuotaExceeded as e:
         print("한도 소진:", e)
         return 0
-    budget["start_month"] = quota["month"]
+    budget["start_day"] = quota["day"]
     budget["cap"] = plan_budget(quota["day"], quota["month"], days_left_in_month())
     print(f"남은 한도 일 {quota['day']} / 월 {quota['month']}, 이번 달 남은 {days_left_in_month()}일 → 오늘 예산 {budget['cap']}건")
     parents = {g["id"]: g for g in regions["regions"]}
