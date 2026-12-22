@@ -25,10 +25,18 @@
   const stage = $("#stage"), omr = $("#omr"), sel = $("#region");
   let META = null, SET = null, FACTS = null, i = 0, picks = [];
 
-  const getJSON = (url, ms = 4000) => new Promise((resolve, reject) => {
-    const slow = setTimeout(() => { const l = $(".loading", stage); if (l) l.textContent = "응답이 늦어지고 있습니다. 잠시만 기다려 주십시오…"; }, ms);
-    fetch(url).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then((j) => { clearTimeout(slow); resolve(j); }, (e) => { clearTimeout(slow); reject(e); });
+  // 불러오기 상태를 화면에 알림: 4초가 지나면 '늦어짐' 안내, 12초가 지나면 중단하고 '다시 불러오기'
+  const net = (t) => { const n = $("#net"); if (n) { n.textContent = t || ""; n.hidden = !t; } };
+  const getJSON = (url, ms = 4000, limit = 12000) => new Promise((resolve, reject) => {
+    const ctl = typeof AbortController === "function" ? new AbortController() : null;
+    const slow = setTimeout(() => {
+      const t = "응답이 늦어지고 있습니다. 잠시만 기다려 주십시오… (12초가 지나면 중단하고 다시 불러오기 버튼을 보여 드립니다)";
+      const l = $(".loading", stage); if (l) l.textContent = t; else net(t);
+    }, ms);
+    const stop = setTimeout(() => ctl && ctl.abort(), limit);
+    const done = () => { clearTimeout(slow); clearTimeout(stop); net(""); };
+    fetch(url, ctl ? { signal: ctl.signal } : {}).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then((j) => { done(); resolve(j); }, (e) => { done(); reject(e); });
   });
   const fail = (msg, retry) => {
     stage.innerHTML = `<div class="empty">${esc(msg)} ${navigator.onLine ? "" : "(인터넷 연결이 끊겼습니다)"} <button class="btn" id="retry">다시 불러오기</button></div>`;
@@ -37,7 +45,7 @@
 
   async function init() {
     try { META = await getJSON("data/quiz/index.json"); }
-    catch (e) { fail("이번 회차 문제지를 불러오지 못했습니다.", init); return; }
+    catch (e) { fail(e && e.name === "AbortError" ? "응답이 12초 넘게 없어 불러오기를 멈췄습니다." : "이번 회차 문제지를 불러오지 못했습니다.", init); return; }
     getJSON("data/facts.json").then((f) => (FACTS = f)).catch(() => {});
     $("#kicker").textContent = `제${META.round}회 동네 AI 모의고사 · ${fmt(META.week)} 주 측정으로 출제`;
     const groups = {};
@@ -55,14 +63,16 @@
   function showRecord() {
     const h = store.get("mock.hist", {});
     const rounds = Object.keys(h).map(Number).sort((a, b) => b - a);
-    if (!rounds.length) return;
+    const el = $("#record");
+    if (!rounds.length) { el.textContent = "응시 기록은 이 기기에만 저장됩니다 — 매주 새 회차를 풀면 연속 응시 주수와 점수 변화가 여기에 쌓입니다."; return; }
     let streak = 0;
     for (let k = 0, r = META.round; k < rounds.length && rounds[k] === r; k++, r--) streak++;
     const last = h[rounds[0]];
     const best = Object.values(last).sort((a, b) => b.score - a.score)[0];
-    const el = $("#record");
     el.hidden = false;
-    el.textContent = `내 기록: ${rounds.length}회 응시` + (streak > 1 ? ` · ${streak}주 연속` : "") + (best ? ` · 최근 회차 최고 ${best.score}/${best.n}점(${best.region})` : "");
+    const prev = rounds[1] && Object.values(h[rounds[1]]).sort((a, b) => b.score - a.score)[0];
+    el.textContent = `내 기록: ${rounds.length}회 응시` + (streak > 1 ? ` · ${streak}주 연속` : "") + (best ? ` · 최근 회차 최고 ${best.score}/${best.n}점(${best.region})` : "")
+      + (best && prev ? ` · 지난 회차 ${prev.score}/${prev.n}점에서 ${best.score - prev.score >= 0 ? "+" : ""}${best.score - prev.score}점` : "");
   }
 
   async function load(slug, push) {
@@ -70,7 +80,7 @@
     const pre = !push && slug === "all" && $(".qbox.pre", stage);
     if (!pre) { stage.innerHTML = '<p class="loading">문제지를 나눠 드리는 중입니다…</p>'; omr.innerHTML = ""; }
     try { SET = await getJSON(`data/quiz/${encodeURIComponent(slug)}.json`); }
-    catch (e) { fail("이 지역 문제지를 불러오지 못했습니다.", () => load(slug, push)); return; }
+    catch (e) { fail(e && e.name === "AbortError" ? "응답이 12초 넘게 없어 불러오기를 멈췄습니다." : "이 지역 문제지를 불러오지 못했습니다.", () => load(slug, push)); return; }
     if (!SET.questions || !SET.questions.length) { stage.innerHTML = '<div class="empty">이번 주 이 지역은 출제할 측정 답변이 부족합니다. 다른 지역을 골라 주십시오.</div>'; return; }
     if (push) history.replaceState(null, "", slug === "all" ? location.pathname : `${location.pathname}?s=${encodeURIComponent(slug)}`);
     i = 0; picks = [];

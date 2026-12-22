@@ -333,3 +333,25 @@ blockquote.quote{margin:0}
   .c-act{flex-direction:column}
   .c-act a{text-align:center}
 }
+/* 불러오기 상태 · 첫 화면 문제 목록 */
+.net{margin:8px 0 0;padding:8px 12px;border:1px solid var(--pen);background:#fff5f3;color:var(--pen);font-size:14px;border-radius:2px}
+.exam-record{font-size:13px;color:var(--ink2)}
+.toc{margin:28px 0 0;padding:0 2px}
+.toc h2{font-family:var(--serif);font-size:22px;margin:0 0 6px}
+.toc h2 small{font-family:var(--sans);font-size:13px;font-weight:500;color:var(--mute);margin-left:6px}
+.toc h3{font-size:16px;margin:20px 0 8px}
+.toc-lead{margin:0 0 10px;color:var(--ink2);font-size:14px}
+.toc-q{margin:0;padding-left:22px;display:grid;gap:8px;font-size:14.5px;line-height:1.6}
+.toc-q .qtag{font-size:11px;vertical-align:1px}
+.toc-q a,.toc-course a{font-size:12.5px;margin-left:4px}
+.toc-course{margin:0 0 8px;padding-left:22px;font-size:14.5px;display:grid;gap:4px}
+.toc-regions{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px;line-height:1.7}
+.toc-regions b{display:inline-block;min-width:44px;color:var(--pen)}
+.toc-regions a.mute{font-size:12px;color:var(--mute)}
+@media (max-width:560px){
+  .toc{margin-top:22px;padding:0 2px}
+  .toc h2{font-size:19px}
+  .toc-q{font-size:14px;padding-left:18px}
+  .toc-regions{font-size:13.5px}
+  .net{font-size:13px}
+}
