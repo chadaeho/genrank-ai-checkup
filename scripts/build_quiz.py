@@ -427,7 +427,7 @@ def course_page(c, fact, week, kno):
 NUMS = ["①", "②", "③", "④", "⑤"]
 
 
-def prerender(qset, week, kno):
+def prerender(qset, week, kno, courses=None, sets=None):
     """첫 화면 HTML에 1번 문제와 정답·해설을 미리 넣음 — 스크립트가 늦거나 꺼져도 실제 문제가 보이게"""
     q = qset["questions"][0]
     wk = wkfmt(week)
@@ -450,7 +450,40 @@ def prerender(qset, week, kno):
     h = re.sub(r'(<ol class="omr" id="omr"[^>]*>).*?(</ol>)', lambda m: m.group(1) + omr + m.group(2), h, count=1, flags=re.S)
     h = re.sub(r'(<p class="exam-kicker" id="kicker">).*?(</p>)', lambda m: m.group(1) + f"제{kno}회 동네 AI 모의고사 · {wk} 주 측정으로 출제" + m.group(2), h, count=1, flags=re.S)
     h = re.sub(r'(<span id="sheet-meta">).*?(</span>)', lambda m: m.group(1) + f"{E(qset['region'])} · {len(qset['questions'])}문항" + m.group(2), h, count=1, flags=re.S)
+    if sets is not None:
+        h = re.sub(r"<!--TOC-->.*?<!--/TOC-->", lambda m: "<!--TOC-->" + toc_html(qset, week, kno, courses or {}, sets) + "<!--/TOC-->", h, count=1, flags=re.S)
     open(ip, "w", encoding="utf-8").write(h)
+
+
+def toc_html(qset, week, kno, courses, sets):
+    """첫 화면 정적 본문: 이번 회차 문제 목록, 이번 주 대표 코스, 지역별 문제지·코스 주소"""
+    wk = wkfmt(week)
+    qs = "".join(f'<li><span class="qtag">{E(q["tag"])}</span> <b>{E(q["region"])} · {E(q["leafname"])}</b> — {E(q["prompt"])} '
+                 f'<a href="{E(q["src"])}" target="_blank" rel="noopener">질문 원자료 ↗</a></li>' for q in qset["questions"])
+    best = qset.get("course")
+    cs = ""
+    if best:
+        stops = "".join(f'<li>{E(s["when"])} {E(s["label"])} — <b>{E(s["name"])}</b> ({E(s["leafname"])}, AI {s["of"]}곳 중 {s["k"]}곳 추천) '
+                        f'<a href="{E(s["gr"])}" target="_blank" rel="noopener">원자료 ↗</a></li>' for s in best["stops"])
+        cs = (f'<h3>이번 주 AI 의견이 가장 많이 모인 동네 — {E(best["region"])} 반나절 코스</h3><ol class="toc-course">{stops}</ol>'
+              f'<p><a class="btn" href="{E(best["page"])}">{E(best["region"])} 코스 지도·일정 보기</a></p>')
+    groups = {}
+    for s in sets:
+        if s.get("level") == "sido":
+            g = re.sub(r"(특별자치시|특별자치도|광역시|특별시)$", "", s["region"].replace(" 전체", ""))
+        else:
+            g = s["region"].split(" ")[0]
+        groups.setdefault(g, []).append(s)
+    rows = []
+    for g in sorted(groups, key=lambda k: k):
+        items = " · ".join(f'<a href="?s={E(s["slug"])}">{"전체" if s.get("level") == "sido" else E(s["region"].replace(g + " ", ""))}</a>'
+                           + (f' <a class="mute" href="course/{E(s["slug"])}/">코스</a>' if s["slug"] in courses else "")
+                           for s in sorted(groups[g], key=lambda s: (s.get("level") != "sido", s["region"])))
+        rows.append(f"<li><b>{E(g)}</b> {items}</li>")
+    return (f'<h2 id="toc-h">제{kno}회 문제 목록 <small>전국판 · {E(wk)} 주 측정</small></h2>'
+            f'<p class="toc-lead">손님이 AI 6곳에 실제로 물은 질문 가운데 이번 회차에 나온 문항입니다. 정답은 문제를 풀면 해설과 함께 나옵니다.</p>'
+            f'<ol class="toc-q">{qs}</ol>{cs}'
+            f'<h3>지역별 문제지와 반나절 코스 ({len(sets)}개 지역)</h3><ul class="toc-regions">{"".join(rows)}</ul>')
 
 
 def add_sitemap(urls):
@@ -529,7 +562,7 @@ def main():
     best = max(courses.values(), key=lambda c: (c["score"], len(c["stops"])), default=None)
     allset = {"week": week, "round": kno, "region": "전국", "slug": "all", "questions": qs[:6], "course": best}
     json.dump(allset, open(os.path.join(OUT, "all.json"), "w", encoding="utf-8"), ensure_ascii=False)
-    prerender(allset, week, kno)
+    prerender(allset, week, kno, courses, meta["sets"])
     add_sitemap(curls)
     json.dump(meta, open(os.path.join(OUT, "index.json"), "w", encoding="utf-8"), ensure_ascii=False)
     kinds = {}
