@@ -70,7 +70,8 @@
       $("#coverage").innerHTML = "<li>데이터를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</li>";
       return;
     }
-    const regs = Object.entries(INDEX.regions).filter(([, r]) => r.leaves && r.leaves.length);
+    const regs = Object.entries(INDEX.regions || {}).filter(([, r]) => r.leaves && r.leaves.length);
+    if (!regs.length) { $("#coverage").innerHTML = "<li>아직 측정 자료가 들어오지 않았습니다. 잠시 뒤 다시 열어 주세요.</li>"; return; }
     const leafCount = new Set(regs.flatMap(([, r]) => r.leaves)).size;
     const weeks = regs.map(([, r]) => r.week).filter(Boolean).sort();
     $("#coverage").innerHTML =
@@ -96,6 +97,9 @@
       await onRegion();
       if (p.get("c") && INDEX.regions[p.get("r")].leaves.includes(p.get("c"))) leafSel.value = p.get("c");
       if (leafSel.value) run(false, p.get("x") === "1");
+    } else if (p.get("r")) {
+      report.hidden = false;
+      report.innerHTML = '<div class="empty">주소에 적힌 지역의 측정 자료가 지금은 없습니다. 위 문진표에서 지역을 다시 골라 주십시오.</div>';
     }
   }
 
@@ -105,6 +109,16 @@
     "제주특별자치도": "제주",
   };
   const shortSido = (p) => (p ? (SIDO_SHORT[p] || p.replace(/(특별자치시|특별자치도|특별시|광역시)$/, "")) + " " : "");
+  // GenRank.com 원자료 페이지 주소
+  const GR = "https://www.genrank.com/ko-kr";
+  const slugify = (n) => String(n || "").toLowerCase().normalize("NFC").replace(/[^0-9a-z\uac00-\ud7a3\u3131-\u318e]+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
+  const grQ = (it) => `${GR}/q/${encodeURIComponent(it.slug)}`;
+  const grCat = (leaf, slug) => `${GR}/c/${encodeURIComponent(leaf)}/r/${encodeURIComponent(slug)}`;
+  const grE = (it, id, name, slug) => `${GR}/e/${encodeURIComponent((it.slugs && it.slugs[id]) || `${slugify(name)}-${slug}`)}`;
+  const ext = (url, label, cls = "gr-link") => `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`;
+  const addDays = (d, n) => { const t = new Date(d + "T00:00:00+09:00"); t.setDate(t.getDate() + n); return t; };
+  const ymd = (t) => `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+
   const fmtDate = (d) => { const [y, m, dd] = String(d).split("-"); return y ? `${y}. ${+m}. ${+dd}.` : d; };
 
   async function onRegion() {
@@ -117,7 +131,8 @@
     leafSel.innerHTML = '<option value="">업종을 고르세요</option>' +
       r.leaves.map((k) => `<option value="${esc(k)}">${esc(INDEX.leaves[k] || k)}</option>`).join("");
     if (r.leaves.includes(keep)) leafSel.value = keep;
-    try { names = await getJSON(`data/r/${slug}/names.json`); } catch (e) { names = {}; }
+    try { names = await getJSON(`data/r/${slug}/names.json`); }
+    catch (e) { names = {}; hint.className = "hint"; hint.textContent = "가게 이름 목록을 불러오지 못했습니다. 이름을 직접 적어도 검진할 수 있습니다."; }
     const seen = new Set(), opts = [];
     for (const [leaf, list] of Object.entries(names)) for (const n of list) {
       if (!seen.has(n)) { seen.add(n); opts.push(`<option value="${esc(n)}">${esc(INDEX.leaves[leaf] || "")}</option>`); }
@@ -158,7 +173,11 @@
     report.innerHTML = '<div class="loading">검진 중입니다…</div>';
     let it;
     try { it = await getJSON(`data/r/${slug}/${leaf}.json`); }
-    catch (e) { report.innerHTML = '<div class="loading">이 지역·업종의 측정 자료를 불러오지 못했습니다. 다시 눌러 주세요.</div>'; return; }
+    catch (e) {
+      report.innerHTML = `<div class="empty err">이 지역·업종의 측정 자료를 불러오지 못했습니다(${esc(navigator.onLine ? "응답 오류" : "인터넷 연결 끊김")}). <button class="btn" data-retry>다시 불러오기</button></div>`;
+      $("[data-retry]", report).addEventListener("click", () => run(push, confirmed));
+      return;
+    }
     const q = new URLSearchParams({ r: slug, c: leaf });
     if (shop) q.set("n", shop);
     if (confirmed) q.set("x", "1");
@@ -307,6 +326,26 @@
     return rx.sort((a, b) => b.w - a.w).slice(0, 5);
   }
 
+  // 처방을 화면에서 바로 이어 하는 도구: 바로가기·문구 만들기·복사
+  function rxActions(kind, ctx) {
+    const q = encodeURIComponent(ctx.query);
+    const L = (url, label) => `<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`;
+    const C = (text, label) => `<button class="btn" data-copy="${esc(text)}">${esc(label)}</button>`;
+    const intro = `<button class="btn" data-tool="intro">소개 문구 만들기</button>`;
+    const map = {
+      place: [L(`https://map.naver.com/p/search/${q}`, "네이버 지도에서 우리 가게 찾기"), L("https://new.smartplace.naver.com/", "스마트플레이스에서 정보 고치기")],
+      blog: [C(`${ctx.shop || "저희 가게"}를 찾아 주셔서 감사합니다. 방문 후기를 블로그에 남겨 주시면 큰 힘이 됩니다. 글에 '${ctx.shop || "가게 이름"}'과 '${ctx.town}'을 함께 적어 주세요.`, "후기 부탁 문구 복사")],
+      kakao: [L(`https://map.kakao.com/?q=${q}`, "카카오맵에서 찾기"), L("https://business.kakao.com/", "카카오 비즈니스")],
+      daangn: [L("https://business.daangn.com/", "당근 비즈프로필")],
+      google: [L(`https://www.google.com/maps/search/?api=1&query=${q}`, "구글 지도에서 찾기"), L("https://www.google.com/business/", "구글 비즈니스 프로필 등록")],
+      insta: [intro],
+      intro: [intro],
+      name: ctx.shop ? [C(ctx.shop, "상호 표기 복사")] : [],
+    };
+    const a = map[kind] || [];
+    return a.length ? `<div class="rx-act">${a.join("")}</div>` : "";
+  }
+
   function render(it, slug, leaf, shop, confirmed) {
     const A = analyse(it);
     const n = A.okModels.length;
@@ -331,9 +370,9 @@
 
     // ① 수검자
     h += `<div class="sec"><h3><span class="no">①</span>수검자 정보</h3><table class="info">
-      <tr><th>가게</th><td class="subject" colspan="3">${esc(subj ? subj.name : `${regionName} ${leafName} 전체`)}</td></tr>
-      <tr><th>지역</th><td>${esc(regionName)}</td><th>업종</th><td>${esc(leafName)}</td></tr>
-      <tr><th>검진 질문</th><td colspan="3">“${esc(it.q)}”</td></tr>
+      <tr><th>가게</th><td class="subject" colspan="3">${esc(subj ? subj.name : `${regionName} ${leafName} 전체`)}${subj && subj.id ? ext(grE(it, subj.id, subj.name, slug), "GenRank.com 가게 페이지") : ""}</td></tr>
+      <tr><th>지역</th><td>${esc(regionName)}</td><th>업종</th><td>${esc(leafName)}${ext(grCat(leaf, slug), "지역 순위")}</td></tr>
+      <tr><th>검진 질문</th><td colspan="3">“${esc(it.q)}”${ext(grQ(it), "GenRank.com 원자료")}</td></tr>
       <tr><th>검사 AI</th><td colspan="3">${A.okModels.map((m) => esc(mName(m))).join(" · ")} <small class="mute">(${n}곳)</small></td></tr></table></div>`;
 
     // ② 이름 확인 또는 판정
@@ -361,7 +400,7 @@
     // ③ AI별 결과
     if (subj && !subj.candidates) {
       const top = A.list[0];
-      h += `<div class="sec"><h3><span class="no">③</span>AI별 검사 결과<small>“최근 4주” = 매주 1번씩 물은 결과 중 추천된 횟수</small></h3><table><thead><tr><th>검사 항목(AI)</th><th class="num">이번 주</th><th class="num">최근 4주</th><th class="num hide-sm">가장 많이 꼽힌 가게</th><th class="num">판정</th></tr></thead><tbody>`;
+      h += `<div class="sec"><h3><span class="no">③</span>AI별 검사 결과<small>“최근 4주” = 매주 1번씩 물은 결과 중 추천된 횟수 · ${ext(grQ(it), "원자료")}</small></h3><table><thead><tr><th>검사 항목(AI)</th><th class="num">이번 주</th><th class="num">최근 4주</th><th class="num hide-sm">가장 많이 꼽힌 가게</th><th class="num">판정</th></tr></thead><tbody>`;
       for (const m of A.models) {
         const r = it.resp[m.id];
         if (!r.ok) { h += `<tr><td>${esc(mName(m))}</td><td class="num" colspan="4"><span class="flag f-na">이번 주 측정 오류</span></td></tr>`; continue; }
@@ -372,13 +411,13 @@
         const flag = rank ? (rank <= 3 ? ["f-ok", "추천"] : ["f-mid", "추천(하위)"]) : c && c[1] ? ["f-mid", "가끔"] : ["f-low", "없음"];
         h += `<tr><td><b>${esc(mName(m))}</b> <small class="mute">${esc(mSub(m))}</small></td>
           <td class="num">${rank ? `<b>${rank}번째</b>` : "—"}</td><td class="num">${tr ? `${tr}번 중 ${c ? c[1] : 0}번` : "—"}</td>
-          <td class="num hide-sm">${top && top.rank[m.id] ? top.rank[m.id] + "번째" : "—"} · ${tc ? tc[1] : 0}번</td>
+          <td class="num hide-sm">${top && top.rank[m.id] ? top.rank[m.id] + "번째" : "—"} · ${tc ? tc[1] : 0}번${top ? `<br><small><a href="${esc(grE(it, top.id, top.name, slug))}" target="_blank" rel="noopener">${esc(top.name)}</a></small>` : ""}</td>
           <td class="num"><span class="flag ${flag[0]}">${flag[1]}</span></td></tr>`;
       }
       h += `</tbody></table><p class="note">‘n번째’는 그 AI 답변 목록에 나온 순서입니다.</p></div>`;
 
       const says = A.okModels.map((m) => [m, subj.id ? (it.resp[m.id].say || {})[subj.id] : null]).filter((x) => x[1]);
-      h += `<div class="sec"><h3><span class="no">④</span>AI가 남긴 소견<small>이번 주 답변 원문 중 가게 이름이 그대로 나온 문장</small></h3>`;
+      h += `<div class="sec"><h3><span class="no">④</span>AI가 남긴 소견<small>이번 주 답변 원문 중 가게 이름이 그대로 나온 문장 · ${ext(grQ(it), "답변 원문")}</small></h3>`;
       h += says.length ? `<div class="quotes">${says.map(([m, s]) => `<blockquote class="quote"><cite>${esc(mName(m))}</cite><p>${esc(s)}</p></blockquote>`).join("")}</div>`
         : `<div class="empty">${subj.hits ? "추천은 받았지만 가게를 따로 소개한 문장은 없었습니다(목록에 이름만 나옴)." : "이번 주 어떤 AI도 이 가게를 소개하지 않았습니다."} 아래 ⑤·⑥을 비교해 보십시오.</div>`;
       h += `</div>`;
@@ -387,12 +426,14 @@
     // ⑤ 출처
     const cites = citeStats(it, A);
     const rx = prescribe(A, subj && !subj.candidates ? subj : null, cites);
+    const rxShop = subj && !subj.candidates ? subj.name : "";
+    const rxCtx = { shop: rxShop, town: it.region || regionName, query: rxShop ? `${it.region || ""} ${rxShop}`.trim() : `${regionName} ${leafName}` };
     const rxKinds = new Set(rx.map((r) => r.kind));
     const named = cites.filter((c) => c.kind !== "site");
     const pinned = named.filter((c, i) => i < 6 || rxKinds.has(c.kind));
     const other = cites.find((c) => c.kind === "site");
     const maxN = Math.max(1, ...cites.map((c) => c.n));
-    h += `<div class="sec"><h3><span class="no">⑤</span>AI가 참고한 자료<small>같은 질문에 답하며 인용한 출처 · AI ${n}곳 기준</small></h3>`;
+    h += `<div class="sec"><h3><span class="no">⑤</span>AI가 참고한 자료<small>같은 질문에 답하며 인용한 출처 · AI ${n}곳 기준 · ${ext(grQ(it), "원자료")}</small></h3>`;
     h += cites.length ? [...pinned, ...(other ? [other] : [])].map((c) => `<div class="src-row"><div class="nm">${esc(c.label)}<small>${c.models.map((m) => esc(mName(m))).join(", ")}</small></div><div class="b"><span class="bar" style="width:${Math.round((c.n / maxN) * 100)}%"></span></div><div class="ct">${c.n} / ${n}곳</div></div>`).join("")
       : `<div class="empty">이번 주 답변에 인용 자료가 없었습니다.</div>`;
     h += `</div>`;
@@ -401,15 +442,26 @@
     const shown = A.list.filter((e) => e.hits || e.m4).slice(0, 10);
     const me = subj && subj.id ? A.list.find((e) => e.id === subj.id) : null;
     if (me && !shown.includes(me)) shown.push(me);
-    h += `<div class="sec"><h3><span class="no">⑥</span>이번 주 AI가 꼽은 가게<small>꼽은 AI가 많은 차례 · GenRank.com 공식 순위 아님</small></h3><table><thead><tr><th>가게 <small class="mute">(누르면 검진)</small></th><th class="num">꼽은 AI</th><th class="num hide-sm">최근 4주</th></tr></thead><tbody>`;
-    for (const e of shown) h += `<tr class="${me && e === me ? "me" : ""}"><td><button class="link" data-pick="${esc(e.name)}">${esc(e.name)}</button></td><td class="num">${dots(e.hits)} ${e.hits}곳</td><td class="num hide-sm">${e.m4}번</td></tr>`;
+    h += `<div class="sec"><h3><span class="no">⑥</span>이번 주 AI가 꼽은 가게<small>꼽은 AI가 많은 차례 · GenRank.com 공식 순위 아님 · ${ext(grCat(leaf, slug), "GenRank.com 지역 순위")}</small></h3><table><thead><tr><th>가게 <small class="mute">(누르면 검진)</small></th><th class="num">꼽은 AI</th><th class="num hide-sm">최근 4주</th></tr></thead><tbody>`;
+    for (const e of shown) h += `<tr class="${me && e === me ? "me" : ""}"><td><button class="link" data-pick="${esc(e.name)}">${esc(e.name)}</button>${ext(grE(it, e.id, e.name, slug), "GenRank")}</td><td class="num">${dots(e.hits)} ${e.hits}곳</td><td class="num hide-sm">${e.m4}번</td></tr>`;
     if (!shown.length) h += `<tr><td colspan="3">이번 주 AI가 꼽은 가게가 없습니다.</td></tr>`;
     h += `</tbody></table></div>`;
 
     // ⑦ 처방
-    h += `<div class="sec"><h3><span class="no">⑦</span>처방전<small>이번 주 인용 자료를 근거로 고른 일반 안내 · 노출을 보장하지 않음</small></h3><div class="rx"><ol>${rx.map((r, i) => `<li class="${i === 0 ? "first" : ""}">${i === 0 ? '<span class="today">오늘 할 일</span>' : ""}<b>${esc(r.t)}</b><span>${esc(r.d)}</span><br><em>${esc(r.e)}</em></li>`).join("")}</ol></div></div>`;
+    h += `<div class="sec"><h3><span class="no">⑦</span>처방전<small>이번 주 인용 자료를 근거로 고른 일반 안내 · 노출을 보장하지 않음</small></h3><div class="rx"><ol>${rx.map((r, i) => `<li class="${i === 0 ? "first" : ""}">${i === 0 ? '<span class="today">오늘 할 일</span>' : ""}<b>${esc(r.t)}</b><span>${esc(r.d)}</span><br><em>${esc(r.e)}</em>${rxActions(r.kind, rxCtx)}</li>`).join("")}</ol>
+      <div class="tool" id="introTool" hidden><label for="t-town">동네</label><input id="t-town" value="${esc(rxCtx.town)}">
+        <label for="t-kind">업종</label><input id="t-kind" value="${esc(leafName)}">
+        <label for="t-plus">우리 가게만의 강점 한 가지</label><input id="t-plus" placeholder="예: 매일 아침 굽는 빵, 주차 3대">
+        <output id="t-out" aria-live="polite"></output><button class="btn" data-copy-out="t-out">문구 복사</button>
+        <p class="note">이 문장을 네이버 플레이스·인스타그램·당근 소개란에 똑같이 넣으십시오.</p></div></div></div>`;
+    // ⑧ 재검: 다음 주 측정 뒤 다시 보게
+    const nextMon = addDays(it.week, 8);
+    h += `<div class="sec recheck-sec"><h3><span class="no">⑧</span>재검 안내<small>GenRank.com은 매주 새로 측정합니다</small></h3><div class="recheck">
+      <p>다음 측정은 <b>${esc(fmtDate(ymd(addDays(it.week, 7))))} 주</b>입니다. <b>${esc(fmtDate(ymd(nextMon)))}(월)</b> 이후 이 결과 주소를 다시 열면 새 측정으로 재검합니다. 처방을 하나 고친 뒤 변화가 있는지 확인해 보십시오.</p>
+      <div class="rx-act"><button class="btn" data-a="ics">재검 일정 캘린더에 넣기</button><button class="btn" data-a="copyurl">결과 주소 복사</button>
+      <a class="btn" href="r/${esc(slug)}/${esc(leaf)}/">${esc(regionName)} ${esc(leafName)} 주간 정리 페이지</a></div></div></div>`;
 
-    h += `<div class="doc-foot"><div><b>출처: GenRank.com (Source: GenRank.com)</b> — ${esc(fmtDate(it.week))} 주 측정, 방법론 v${esc(it.mv)}, 질문 “${esc(it.q)}”${meta.fetched ? `, 자료 수집 ${esc(fmtDate(meta.fetched.slice(0, 10)))}` : ""}<br>
+    h += `<div class="doc-foot"><div><b>출처: GenRank.com (Source: GenRank.com)</b> — ${esc(fmtDate(it.week))} 주 측정, 방법론 v${esc(it.mv)}, 질문 “<a href="${esc(grQ(it))}" target="_blank" rel="noopener">${esc(it.q)}</a>”${meta.fetched ? `, 자료 수집 ${esc(fmtDate(meta.fetched.slice(0, 10)))}` : ""}<br>
       판정·비교·처방은 GenRank.com 측정값(추천한 AI 수, 최근 4주 추천 횟수)을 그대로 세어 이 서비스가 정한 안내이며, GenRank.com의 공식 지수·순위나 보증이 아닙니다.<br>
       GenRank.com은 한국 지수를 매주 새로 측정합니다. 다음 주에 재검해 변화를 확인하십시오.</div>
       <div class="sign">AI 노출 건강검진<small>측정 데이터 GenRank.com</small></div></div></article>`;
@@ -458,6 +510,20 @@
     report.querySelectorAll("[data-a]").forEach((b) => b.addEventListener("click", async () => {
       const a = b.dataset.a;
       if (a === "print") window.print();
+      if (a === "copyurl") copy(location.href, b);
+      if (a === "ics" && view.it) {
+        const d = ymd(addDays(view.it.week, 8)).replace(/-/g, "");
+        const who = view.subj ? view.subj.name : `${view.regionName} ${view.leafName}`;
+        const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//AI 노출 건강검진//KO", "BEGIN:VEVENT",
+          `UID:${Date.now()}@genrank-ai-checkup`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`,
+          `DTSTART;TZID=Asia/Seoul:${d}T100000`, `DTEND;TZID=Asia/Seoul:${d}T101500`,
+          `SUMMARY:AI 노출 건강검진 재검 — ${who}`, `DESCRIPTION:지난주 처방을 고친 뒤 AI 추천에 나오는지 다시 확인하기. 출처: GenRank.com`,
+          `URL:${location.href}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+        const link = document.createElement("a");
+        link.download = "ai-checkup-recheck.ics";
+        link.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+        link.click();
+      }
       if (a === "again") { shopIn.value = ""; onShop(); window.scrollTo({ top: 0, behavior: "smooth" }); shopIn.focus(); }
       if (a === "card" && view.it) {
         const c = drawCard(view);
@@ -475,6 +541,21 @@
         setTimeout(() => (b.textContent = "공유하기"), 2000);
       }
     }));
+    const copy = async (text, b, done = "복사했습니다") => {
+      try { await navigator.clipboard.writeText(text); const t = b.textContent; b.textContent = done; setTimeout(() => (b.textContent = t), 1800); }
+      catch (e) { window.prompt("아래 문구를 복사하십시오", text); }
+    };
+    report.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", () => copy(b.dataset.copy, b)));
+    const tool = $("#introTool", report);
+    if (tool) {
+      const make = () => {
+        const town = $("#t-town", tool).value.trim(), kind = $("#t-kind", tool).value.trim(), plus = $("#t-plus", tool).value.trim();
+        $("#t-out", tool).textContent = `${town} ${kind}${plus ? ", " + plus : ""}${view.shop ? " — " + view.shop : ""}`.trim();
+      };
+      tool.querySelectorAll("input").forEach((i) => i.addEventListener("input", make)); make();
+      report.querySelectorAll('[data-tool="intro"]').forEach((b) => b.addEventListener("click", () => { tool.hidden = false; b.closest("li").after(tool); $("#t-plus", tool).focus(); }));
+      $("[data-copy-out]", tool).addEventListener("click", (e) => copy($("#t-out", tool).textContent, e.currentTarget));
+    }
     report.querySelectorAll("[data-pick]").forEach((b) => b.addEventListener("click", () => { shopIn.value = b.dataset.pick; onShop(); run(true, false); }));
     report.querySelectorAll("[data-none]").forEach((b) => b.addEventListener("click", () => run(true, true)));
   }

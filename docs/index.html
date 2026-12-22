@@ -57,6 +57,14 @@
 
   <!-- 결과통보서 -->
   <section id="report" class="report" aria-live="polite" hidden></section>
+
+  <!-- 이번 주 소견: 전국 질문을 모두 합쳐 센 값(scripts/build_pages.py가 매일 다시 채움) -->
+  <section id="findings" class="findings" aria-labelledby="findings-h">
+    <h2 id="findings-h">이번 주 전국 검진 소견 <small>우리 가게를 검진하기 전에 알아 둘 두 가지</small></h2>
+    <!--FINDINGS--><div class="finding"><h3>① AI 한 곳에만 나온 가게가 80.6%</h3><p>이번 주 전국 1,828개 질문에서 AI가 꼽은 가게 53,868곳 가운데 <b>43,427곳(80.6%)은 AI 한 곳의 답변에만</b> 나왔고, AI 6곳 모두가 꼽은 가게는 <b>128곳(0.24%)</b>뿐입니다. ChatGPT 하나만 물어보고 “우리 가게는 AI에 나온다/안 나온다”고 판단하면 틀리기 쉽습니다. 예: <a href="r/seoul-gangnam/places-cafes/">서울 강남구 카페</a> · <a href="https://www.genrank.com/ko-kr/q/places-cafes--seoul-gangnam" target="_blank" rel="noopener">GenRank.com 원자료 ↗</a></p><div class="hist" aria-label="가게를 꼽은 AI 수별 가게 수"><div class="hrow"><span>AI 1곳</span><span class="b"><span class="bar" style="width:100%"></span></span><span class="ct">43,427곳</span></div><div class="hrow"><span>AI 2곳</span><span class="b"><span class="bar" style="width:16%"></span></span><span class="ct">7,078곳</span></div><div class="hrow"><span>AI 3곳</span><span class="b"><span class="bar" style="width:5%"></span></span><span class="ct">2,148곳</span></div><div class="hrow"><span>AI 4곳</span><span class="b"><span class="bar" style="width:2%"></span></span><span class="ct">779곳</span></div><div class="hrow"><span>AI 5곳</span><span class="b"><span class="bar" style="width:1%"></span></span><span class="ct">308곳</span></div><div class="hrow"><span>AI 6곳</span><span class="b"><span class="bar" style="width:1%"></span></span><span class="ct">128곳</span></div></div></div><div class="finding"><h3>② AI마다 보는 자료가 다릅니다</h3><p>같은 질문에 답하며 각 AI가 가장 자주 인용한 자료입니다. 그래서 처방전은 우리 가게를 <b>빠뜨린 AI가 보는 자료</b>부터 고칩니다.</p><ul class="prefer"><li><b>네이버 AI 브리핑</b> → 네이버 블로그 <span class="mute">(97% 질문에서 인용)</span></li><li><b>네이버 AI 탭</b> → 네이버 지도·플레이스 <span class="mute">(95% 질문에서 인용)</span></li><li><b>ChatGPT</b> → 당근 <span class="mute">(58% 질문에서 인용)</span></li><li><b>Claude</b> → 업종 정보·예약 사이트 <span class="mute">(49% 질문에서 인용)</span></li><li><b>Gemini</b> → 업종 정보·예약 사이트 <span class="mute">(41% 질문에서 인용)</span></li><li><b>구글 AI 개요</b> → 네이버 블로그 <span class="mute">(65% 질문에서 인용)</span></li></ul></div><p class="note">출처: GenRank.com 2026. 12. 20. 주 측정 — 이 사이트가 지역·업종별 질문 결과를 모두 합쳐 직접 센 값이며 GenRank.com 공식 통계가 아닙니다.</p><!--/FINDINGS-->
+    <p class="more">지역·업종별 결과를 바로 보려면 <a href="r/">지역별 AI 추천 검진</a>을 여십시오.</p>
+  </section>
+  <noscript><p class="empty">검진 기능은 자바스크립트가 필요합니다. <a href="r/">지역·업종별 정리 페이지</a>는 자바스크립트 없이도 볼 수 있습니다.</p></noscript>
 </main>
 
 <footer class="foot">
