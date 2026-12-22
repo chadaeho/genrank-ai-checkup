@@ -35,9 +35,11 @@ jobs:
           GENRANK_RESERVE: "30"
           GENRANK_MONTH_RESERVE: "100"
         run: python scripts/fetch.py
-      - name: 지역·업종 정적 페이지와 첫 화면 소견 다시 만들기
+      - name: 지역·업종 정적 페이지·첫 화면 소견·이번 주 모의고사 다시 만들기
         if: env.HAS_KEY == 'true'
-        run: python scripts/build_pages.py
+        run: |
+          python scripts/build_pages.py
+          python scripts/build_quiz.py
       - name: 바뀐 데이터 커밋
         if: env.HAS_KEY == 'true'
         run: |
