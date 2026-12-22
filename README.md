@@ -30,7 +30,22 @@
 | ④ AI가 남긴 소견 | 이번 주 답변 원문 중 가게 이름 전체가 그대로 나온 문장만 발췌(여러 가게가 섞인 문장 제외) | `responses[].response_text` |
 | ⑤ AI가 참고한 자료 | 같은 질문에 AI들이 인용한 출처(네이버 플레이스·블로그·당근 등) | `responses[].citations` |
 | ⑥ 이번 주 AI가 꼽은 가게 | 꼽은 AI 수가 많은 차례의 이웃 가게 목록(번호·순위 표시 없음), 누르면 그 가게 검진 | `responses`, `cells_4w`, `entities` |
-| ⑦ 처방전 | 인용 출처와 놓친 AI를 근거로 고른 실행 안내(근거 문구 함께 표시) | ⑤·③ 결과 |
+| ⑦ 처방전 | 인용 출처와 놓친 AI를 근거로 고른 실행 안내(근거 문구 함께 표시) + 화면에서 바로 이어 하는 도구: 네이버·카카오·구글 지도에서 우리 가게 찾기, 스마트플레이스·구글 비즈니스 프로필·당근 비즈프로필 바로가기, 후기 부탁 문구 복사, '동네+업종+강점' 소개 문구 만들기 | ⑤·③ 결과 |
+| ⑧ 재검 안내 | 다음 측정 주차와 재검 날짜, 캘린더 일정 파일(.ics), 결과 주소 복사 | `week_start` |
+
+- 각 항목 옆에 그 데이터가 나온 **GenRank.com 원자료 링크**: 질문 페이지(`/ko-kr/q/{질문}`), 업종·지역 페이지(`/ko-kr/c/{업종}/r/{지역}`), 가게 페이지(`/ko-kr/e/{가게}`, API `entities[].slug`)
+
+## 첫 화면 '이번 주 전국 검진 소견'
+
+- 모든 지역·업종 질문(이번 주 1,828개)을 합쳐 직접 센 값 — `scripts/build_pages.py`가 매일 첫 HTML에 넣음
+- ① AI가 꼽은 가게 가운데 **AI 한 곳에만 나온 가게의 비율**(2026. 12. 20. 주 80.6%), 6곳 모두가 꼽은 가게 비율(0.24%)과 분포
+- ② **AI별로 가장 자주 인용한 자료**(예: 네이버 AI 탭 → 네이버 지도·플레이스 95%, ChatGPT → 당근 58%) — 처방전이 '우리 가게를 빠뜨린 AI가 보는 자료'부터 고르는 근거
+
+## 지역·업종별 고정 주소(정적 페이지)
+
+- `/r/` 지역 목록 → `/r/{지역}/` 업종 목록 → `/r/{지역}/{업종}/` 이번 주 AI가 꼽은 가게·인용 자료·소견
+- 스크립트 없이 첫 HTML에 내용이 들어 있음(검색엔진 색인용), 페이지마다 제목·설명·공유 그림·`canonical`·구조화 데이터(schema.org Dataset), `sitemap.xml`·`robots.txt`
+- 새 측정이 들어오면 워크플로가 자동으로 다시 만듦
 
 ### 판정 기준(서비스 자체 기준)
 
@@ -46,6 +61,7 @@
 ```
 GitHub Actions (매일)            GitHub Pages (정적)
 scripts/fetch.py  ──JSON──▶  docs/data/r/{지역}/{업종}.json  ──▶  docs/app.js (브라우저)
+scripts/build_pages.py ──▶  docs/r/**/index.html, docs/index.html 소견, sitemap.xml
    │  Authorization: Bearer (Secret)
    ▼
 GenRank.com API v2
@@ -55,7 +71,8 @@ GenRank.com API v2
 ```
 
 - **API 키 보호**: 키는 GitHub Secret `GENRANK_API_KEY`에만 저장, 저장소·브라우저에 노출 없음(API 문서의 서버 전용 호출 원칙 준수)
-- **한도 관리**: 지역 단위 일괄 조회, 측정 시각(`measured_at`) 기준 `updated_since`로 바뀐 질문만 수신(오래된 응답이면 기준 유지), 일·월 남은 한도(`X-Quota-Remaining`, `X-Quota-Month-Remaining`)가 여유분 아래면 멈춘 뒤 다음 실행에서 이어 받음
+- **한도 관리**: 하루 예산 = 월 남은 한도 ÷ 이번 달 남은 날수(일 한도·예비분 이내, 오늘 쓴 양은 일 카운터로 셈), 지역 단위 일괄 조회, 측정 시각(`measured_at`) 기준 `updated_since`로 바뀐 질문만 수신(오래된 응답이면 기준 유지), 일·월 남은 한도(`X-Quota-Remaining`, `X-Quota-Month-Remaining`)가 여유분 아래면 멈춘 뒤 다음 실행에서 이어 받음
+- **빈 결과·오류 안내**: 측정 자료가 없는 지역·업종, 자료 불러오기 실패(다시 불러오기 버튼), 가게 이름 목록 실패, 주소의 지역 오류를 화면에 안내
 - **장애 대응**: 네트워크 오류·5xx 재시도, 지역 하나가 실패해도 다음 지역 진행, 지역마다 색인 저장, Secret이 없으면 수집 단계 건너뜀
 - **캐싱**: 화면에 필요한 필드만 남긴 정적 JSON(인용은 도메인·유형만 저장) — 방문자가 늘어도 API 호출 수 불변
 - **수집 범위**: 생활 밀착 업종 32종 × 측정 지역(지역 지수가 있는 시·도, 시·군·구) — 지수 전체가 아닌 검진에 필요한 질문만 수집
@@ -66,6 +83,7 @@ GenRank.com API v2
 ```bash
 export GENRANK_API_KEY=...        # 본인 키
 GENRANK_ONLY=daegu-suseong python scripts/fetch.py
+python scripts/build_pages.py     # 정적 페이지·소견·sitemap 생성(API 호출 없음)
 cd docs && python -m http.server 8000
 ```
 
