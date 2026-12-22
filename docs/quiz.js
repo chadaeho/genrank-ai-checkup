@@ -66,8 +66,9 @@
   }
 
   async function load(slug, push) {
-    stage.innerHTML = '<p class="loading">문제지를 나눠 드리는 중입니다…</p>';
-    omr.innerHTML = "";
+    // 첫 화면 HTML에 미리 넣어 둔 1번 문제(전국판)는 새 문제지가 올 때까지 그대로 둠
+    const pre = !push && slug === "all" && $(".qbox.pre", stage);
+    if (!pre) { stage.innerHTML = '<p class="loading">문제지를 나눠 드리는 중입니다…</p>'; omr.innerHTML = ""; }
     try { SET = await getJSON(`data/quiz/${encodeURIComponent(slug)}.json`); }
     catch (e) { fail("이 지역 문제지를 불러오지 못했습니다.", () => load(slug, push)); return; }
     if (!SET.questions || !SET.questions.length) { stage.innerHTML = '<div class="empty">이번 주 이 지역은 출제할 측정 답변이 부족합니다. 다른 지역을 골라 주십시오.</div>'; return; }
@@ -105,6 +106,8 @@
       b.disabled = true;
       if (k === q.answer) b.classList.add("ans");
       if (k === j && !ok) b.classList.add("miss");
+      // 보기마다 GenRank.com 원자료
+      if (q.olinks && q.olinks[k]) b.insertAdjacentHTML("afterend", `<a class="olink" href="${esc(q.olinks[k])}" target="_blank" rel="noopener" aria-label="${esc(q.options[k])} GenRank.com 원자료">원자료 ↗</a>`);
     });
     $(".qbox", stage).classList.add(ok ? "is-right" : "is-wrong");
     const rq = q.reveal_quote ? `<figure class="jimun"><figcaption>${esc(q.reveal_quote[0])}의 이번 주 답변</figcaption><blockquote>${esc(q.reveal_quote[1])}</blockquote></figure>` : "";
@@ -112,6 +115,7 @@
     ks.hidden = false;
     ks.innerHTML = `<p class="verdict-line">${ok ? "맞혔습니다" : "틀렸습니다"} — 정답 ${NUM[q.answer]} ${esc(q.options[q.answer])}</p>
       <p>${esc(q.explain)}</p>${rq}
+      ${q.shop ? `<p class="shop-act"><b>${esc(q.shop.name)}</b> 가 보기: <a class="btn" href="${esc(q.shop.naver)}" target="_blank" rel="noopener">네이버 지도</a> <a class="btn" href="${esc(q.shop.kakao)}" target="_blank" rel="noopener">카카오맵</a> <a href="${esc(q.shop.gr)}" target="_blank" rel="noopener">GenRank.com 가게 원자료 ↗</a></p>` : ""}
       <p class="ev">근거: ${q.links.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join(" · ")}<br>
       출처: GenRank.com · ${esc(fmt(q.week))} 주 측정 · 방법론 v${esc(q.mv)} · 질문 “<a href="${esc(q.src)}" target="_blank" rel="noopener">${esc(q.ask)}</a>”</p>
       <div class="next-row"><button class="btn-primary next">${i + 1 < SET.questions.length ? "다음 문항" : "성적 확인"}</button>
@@ -137,7 +141,9 @@
       <table class="sj"><thead><tr><th>응시 지역</th><th>영역</th><th>원점수</th><th>등급</th></tr></thead>
       <tbody><tr><td>${esc(SET.region)}</td><td>생활 추천</td><td><b>${score}</b> / ${n}</td><td class="grade"><b>${g[1]}</b>등급</td></tr></tbody></table>
       <p class="sj-title">“${esc(g[2])}”</p>
-      ${one ? `<p class="sj-why">어렵게 느껴졌다면 정상입니다. 이번 주 전국에서 AI가 추천한 가게의 <b>${one}%는 AI 한 곳에만</b> 나왔습니다. 손님이 어느 AI에 묻느냐에 따라 추천받는 가게가 달라집니다.</p>` : ""}
+      ${SET.fact ? `<p class="sj-why">어렵게 느껴졌다면 정상입니다. 이번 주 ${esc(SET.region)}에서 AI가 추천한 가게 ${SET.fact.shops.toLocaleString()}곳 가운데 <b>${SET.fact.pct}%는 AI 한 곳에만</b> 나왔습니다${one ? `(전국 ${one}%)` : ""}. 손님이 어느 AI에 묻느냐에 따라 추천받는 가게가 달라집니다.</p>`
+        : one ? `<p class="sj-why">어렵게 느껴졌다면 정상입니다. 이번 주 전국에서 AI가 추천한 가게의 <b>${one}%는 AI 한 곳에만</b> 나왔습니다. 손님이 어느 AI에 묻느냐에 따라 추천받는 가게가 달라집니다.</p>` : ""}
+      ${courseHTML(SET.course, slug === "all")}
       ${wrong.length ? `<details class="odap"><summary>오답 노트 (${wrong.length}문항)</summary><ol>${wrong.map(([q, k]) => `<li><b>${k + 1}번</b> ${esc(q.prompt)}<br>정답: ${esc(q.options[q.answer])} — ${esc(q.explain)}</li>`).join("")}</ol></details>` : ""}
       <div class="next-row">
         <button class="btn-primary" id="card">성적표 이미지 저장</button>
@@ -171,6 +177,19 @@
       a.click();
     });
     showRecord();
+  }
+
+  // 성적표 다음 할 일: 이번 주 AI 의견이 겹친 가게로 엮은 반나절 탐방 코스(지도 경로·일정)
+  function courseHTML(c, isAll) {
+    if (!c || !c.stops) return "";
+    const sat = (() => { const t = addDays(SET.week, 1); while (t.getDay() !== 6) t.setDate(t.getDate() + 1); return t; })();
+    return `<section class="sj-course" aria-label="동네 탐방 코스">
+      <h3>${isAll ? `이번 주 AI 의견이 가장 많이 모인 동네, ${esc(c.region)}` : `${esc(c.region)}`} — AI가 함께 고른 반나절 코스</h3>
+      <ol>${c.stops.map((st) => `<li><span class="c-t">${esc(st.when)} ${esc(st.label)}</span> <b>${esc(st.name)}</b> <small>${esc(st.leafname)} · AI ${st.of}곳 중 ${st.k}곳</small>
+        <a href="${esc(st.naver)}" target="_blank" rel="noopener">지도</a></li>`).join("")}</ol>
+      <div class="next-row"><a class="btn-primary btn-link" href="${esc(c.route)}" target="_blank" rel="noopener">걷는 경로 지도로 열기</a>
+        <a class="btn" href="${esc(c.page)}course.ics" download>${sat.getMonth() + 1}월 ${sat.getDate()}일(토) 일정에 넣기</a>
+        <a class="btn" href="${esc(c.page)}">코스 자세히</a></div></section>`;
   }
 
   function saveCard(score, n, g) {
