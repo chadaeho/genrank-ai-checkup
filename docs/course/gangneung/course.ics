@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//dongne-ai-mock//KO
+BEGIN:VEVENT
+UID:course-gangneung-20261226@genrank-ai-checkup
+DTSTAMP:20261226T000000Z
+DTSTART;TZID=Asia/Seoul:20261226T113000
+DTEND;TZID=Asia/Seoul:20261226T160000
+SUMMARY:강원 강릉시 AI 동네 탐방 코스
+LOCATION:강원 강릉시 동화가든 본점
+DESCRIPTION:11:30 동화가든 본점 → 13:00 카페 툇마루 → 14:30 충만한사진관\n경로: https://www.google.com/maps/dir/?api=1&origin=%EA%B0%95%EC%9B%90%20%EA%B0%95%EB%A6%89%EC%8B%9C%20%EB%8F%99%ED%99%94%EA%B0%80%EB%93%A0%20%EB%B3%B8%EC%A0%90&destination=%EA%B0%95%EC%9B%90%20%EA%B0%95%EB%A6%89%EC%8B%9C%20%EC%B6%A9%EB%A7%8C%ED%95%9C%EC%82%AC%EC%A7%84%EA%B4%80&travelmode=walking&waypoints=%EA%B0%95%EC%9B%90%20%EA%B0%95%EB%A6%89%EC%8B%9C%20%EC%B9%B4%ED%8E%98%20%ED%88%87%EB%A7%88%EB%A3%A8\n출처: GenRank.com
+URL:https://chadaeho.github.io/genrank-ai-checkup/course/gangneung/
+END:VEVENT
+END:VCALENDAR

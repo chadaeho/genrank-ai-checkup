@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//dongne-ai-mock//KO
+BEGIN:VEVENT
+UID:course-jeju-20261226@genrank-ai-checkup
+DTSTAMP:20261226T000000Z
+DTSTART;TZID=Asia/Seoul:20261226T113000
+DTEND;TZID=Asia/Seoul:20261226T160000
+SUMMARY:제주특별자치도 AI 동네 탐방 코스
+LOCATION:제주특별자치도 우진해장국
+DESCRIPTION:11:30 우진해장국 → 13:00 서귀피안 베이커리 → 14:30 제주24시꽃집가원플라워\n경로: https://www.google.com/maps/dir/?api=1&origin=%EC%A0%9C%EC%A3%BC%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EC%9A%B0%EC%A7%84%ED%95%B4%EC%9E%A5%EA%B5%AD&destination=%EC%A0%9C%EC%A3%BC%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EC%A0%9C%EC%A3%BC24%EC%8B%9C%EA%BD%83%EC%A7%91%EA%B0%80%EC%9B%90%ED%94%8C%EB%9D%BC%EC%9B%8C&travelmode=walking&waypoints=%EC%A0%9C%EC%A3%BC%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EC%84%9C%EA%B7%80%ED%94%BC%EC%95%88%20%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC\n출처: GenRank.com
+URL:https://chadaeho.github.io/genrank-ai-checkup/course/jeju/
+END:VEVENT
+END:VCALENDAR

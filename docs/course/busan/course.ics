@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//dongne-ai-mock//KO
+BEGIN:VEVENT
+UID:course-busan-20261226@genrank-ai-checkup
+DTSTAMP:20261226T000000Z
+DTSTART;TZID=Asia/Seoul:20261226T113000
+DTEND;TZID=Asia/Seoul:20261226T160000
+SUMMARY:부산광역시 AI 동네 탐방 코스
+LOCATION:부산광역시 초량밀면
+DESCRIPTION:11:30 초량밀면 → 13:00 웨이브온커피 → 14:30 옐로인플라워\n경로: https://www.google.com/maps/dir/?api=1&origin=%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%B4%88%EB%9F%89%EB%B0%80%EB%A9%B4&destination=%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%98%90%EB%A1%9C%EC%9D%B8%ED%94%8C%EB%9D%BC%EC%9B%8C&travelmode=walking&waypoints=%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%9B%A8%EC%9D%B4%EB%B8%8C%EC%98%A8%EC%BB%A4%ED%94%BC\n출처: GenRank.com
+URL:https://chadaeho.github.io/genrank-ai-checkup/course/busan/
+END:VEVENT
+END:VCALENDAR

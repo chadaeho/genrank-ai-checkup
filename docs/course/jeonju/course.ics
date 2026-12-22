@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//dongne-ai-mock//KO
+BEGIN:VEVENT
+UID:course-jeonju-20261226@genrank-ai-checkup
+DTSTAMP:20261226T000000Z
+DTSTART;TZID=Asia/Seoul:20261226T113000
+DTEND;TZID=Asia/Seoul:20261226T160000
+SUMMARY:전북 전주시 AI 동네 탐방 코스
+LOCATION:전북 전주시 일품향
+DESCRIPTION:11:30 일품향 → 13:00 평화와평화 → 14:30 더키플라워\n경로: https://www.google.com/maps/dir/?api=1&origin=%EC%A0%84%EB%B6%81%20%EC%A0%84%EC%A3%BC%EC%8B%9C%20%EC%9D%BC%ED%92%88%ED%96%A5&destination=%EC%A0%84%EB%B6%81%20%EC%A0%84%EC%A3%BC%EC%8B%9C%20%EB%8D%94%ED%82%A4%ED%94%8C%EB%9D%BC%EC%9B%8C&travelmode=walking&waypoints=%EC%A0%84%EB%B6%81%20%EC%A0%84%EC%A3%BC%EC%8B%9C%20%ED%8F%89%ED%99%94%EC%99%80%ED%8F%89%ED%99%94\n출처: GenRank.com
+URL:https://chadaeho.github.io/genrank-ai-checkup/course/jeonju/
+END:VEVENT
+END:VCALENDAR

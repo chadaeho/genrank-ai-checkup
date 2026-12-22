@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//dongne-ai-mock//KO
+BEGIN:VEVENT
+UID:course-seoul-eunpyeong-20261226@genrank-ai-checkup
+DTSTAMP:20261226T000000Z
+DTSTART;TZID=Asia/Seoul:20261226T113000
+DTEND;TZID=Asia/Seoul:20261226T160000
+SUMMARY:서울 은평구 AI 동네 탐방 코스
+LOCATION:서울 은평구 뭉텅 은평본점
+DESCRIPTION:11:30 뭉텅 은평본점 → 13:00 1인1잔\n경로: https://www.google.com/maps/dir/?api=1&origin=%EC%84%9C%EC%9A%B8%20%EC%9D%80%ED%8F%89%EA%B5%AC%20%EB%AD%89%ED%85%85%20%EC%9D%80%ED%8F%89%EB%B3%B8%EC%A0%90&destination=%EC%84%9C%EC%9A%B8%20%EC%9D%80%ED%8F%89%EA%B5%AC%201%EC%9D%B81%EC%9E%94&travelmode=walking\n출처: GenRank.com
+URL:https://chadaeho.github.io/genrank-ai-checkup/course/seoul-eunpyeong/
+END:VEVENT
+END:VCALENDAR

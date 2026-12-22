@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//dongne-ai-mock//KO
+BEGIN:VEVENT
+UID:course-seoul-gangdong-20261226@genrank-ai-checkup
+DTSTAMP:20261226T000000Z
+DTSTART;TZID=Asia/Seoul:20261226T113000
+DTEND;TZID=Asia/Seoul:20261226T160000
+SUMMARY:서울 강동구 AI 동네 탐방 코스
+LOCATION:서울 강동구 풍년상회
+DESCRIPTION:11:30 풍년상회 → 13:00 카페 오텀 → 14:30 미소 사진관\n경로: https://www.google.com/maps/dir/?api=1&origin=%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%8F%99%EA%B5%AC%20%ED%92%8D%EB%85%84%EC%83%81%ED%9A%8C&destination=%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%8F%99%EA%B5%AC%20%EB%AF%B8%EC%86%8C%20%EC%82%AC%EC%A7%84%EA%B4%80&travelmode=walking&waypoints=%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%8F%99%EA%B5%AC%20%EC%B9%B4%ED%8E%98%20%EC%98%A4%ED%85%80\n출처: GenRank.com
+URL:https://chadaeho.github.io/genrank-ai-checkup/course/seoul-gangdong/
+END:VEVENT
+END:VCALENDAR

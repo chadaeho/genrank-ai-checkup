@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//dongne-ai-mock//KO
+BEGIN:VEVENT
+UID:course-gg-ansan-20261226@genrank-ai-checkup
+DTSTAMP:20261226T000000Z
+DTSTART;TZID=Asia/Seoul:20261226T113000
+DTEND;TZID=Asia/Seoul:20261226T160000
+SUMMARY:경기 안산시 AI 동네 탐방 코스
+LOCATION:경기 안산시 북경
+DESCRIPTION:11:30 북경 → 13:00 카페유일 → 14:30 플라웜\n경로: https://www.google.com/maps/dir/?api=1&origin=%EA%B2%BD%EA%B8%B0%20%EC%95%88%EC%82%B0%EC%8B%9C%20%EB%B6%81%EA%B2%BD&destination=%EA%B2%BD%EA%B8%B0%20%EC%95%88%EC%82%B0%EC%8B%9C%20%ED%94%8C%EB%9D%BC%EC%9B%9C&travelmode=walking&waypoints=%EA%B2%BD%EA%B8%B0%20%EC%95%88%EC%82%B0%EC%8B%9C%20%EC%B9%B4%ED%8E%98%EC%9C%A0%EC%9D%BC\n출처: GenRank.com
+URL:https://chadaeho.github.io/genrank-ai-checkup/course/gg-ansan/
+END:VEVENT
+END:VCALENDAR

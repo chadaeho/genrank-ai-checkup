@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//dongne-ai-mock//KO
+BEGIN:VEVENT
+UID:course-seoul-dobong-20261226@genrank-ai-checkup
+DTSTAMP:20261226T000000Z
+DTSTART;TZID=Asia/Seoul:20261226T113000
+DTEND;TZID=Asia/Seoul:20261226T160000
+SUMMARY:서울 도봉구 AI 동네 탐방 코스
+LOCATION:서울 도봉구 무수옥
+DESCRIPTION:11:30 무수옥 → 13:00 쌍문동커피\n경로: https://www.google.com/maps/dir/?api=1&origin=%EC%84%9C%EC%9A%B8%20%EB%8F%84%EB%B4%89%EA%B5%AC%20%EB%AC%B4%EC%88%98%EC%98%A5&destination=%EC%84%9C%EC%9A%B8%20%EB%8F%84%EB%B4%89%EA%B5%AC%20%EC%8C%8D%EB%AC%B8%EB%8F%99%EC%BB%A4%ED%94%BC&travelmode=walking\n출처: GenRank.com
+URL:https://chadaeho.github.io/genrank-ai-checkup/course/seoul-dobong/
+END:VEVENT
+END:VCALENDAR

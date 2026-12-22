@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//dongne-ai-mock//KO
+BEGIN:VEVENT
+UID:course-ulsan-20261226@genrank-ai-checkup
+DTSTAMP:20261226T000000Z
+DTSTART;TZID=Asia/Seoul:20261226T113000
+DTEND;TZID=Asia/Seoul:20261226T160000
+SUMMARY:울산광역시 AI 동네 탐방 코스
+LOCATION:울산광역시 함양집
+DESCRIPTION:11:30 함양집 → 13:00 호피폴라 → 14:30 우리동네사진관 울산성남점\n경로: https://www.google.com/maps/dir/?api=1&origin=%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%ED%95%A8%EC%96%91%EC%A7%91&destination=%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%9A%B0%EB%A6%AC%EB%8F%99%EB%84%A4%EC%82%AC%EC%A7%84%EA%B4%80%20%EC%9A%B8%EC%82%B0%EC%84%B1%EB%82%A8%EC%A0%90&travelmode=walking&waypoints=%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%ED%98%B8%ED%94%BC%ED%8F%B4%EB%9D%BC\n출처: GenRank.com
+URL:https://chadaeho.github.io/genrank-ai-checkup/course/ulsan/
+END:VEVENT
+END:VCALENDAR

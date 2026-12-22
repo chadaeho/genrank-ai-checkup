@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//dongne-ai-mock//KO
+BEGIN:VEVENT
+UID:course-gg-guri-20261226@genrank-ai-checkup
+DTSTAMP:20261226T000000Z
+DTSTART;TZID=Asia/Seoul:20261226T113000
+DTEND;TZID=Asia/Seoul:20261226T160000
+SUMMARY:경기 구리시 AI 동네 탐방 코스
+LOCATION:경기 구리시 잉꼬칼국수
+DESCRIPTION:11:30 잉꼬칼국수 → 13:00 마루빈 → 14:30 나담스튜디오 구리인창점\n경로: https://www.google.com/maps/dir/?api=1&origin=%EA%B2%BD%EA%B8%B0%20%EA%B5%AC%EB%A6%AC%EC%8B%9C%20%EC%9E%89%EA%BC%AC%EC%B9%BC%EA%B5%AD%EC%88%98&destination=%EA%B2%BD%EA%B8%B0%20%EA%B5%AC%EB%A6%AC%EC%8B%9C%20%EB%82%98%EB%8B%B4%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4%20%EA%B5%AC%EB%A6%AC%EC%9D%B8%EC%B0%BD%EC%A0%90&travelmode=walking&waypoints=%EA%B2%BD%EA%B8%B0%20%EA%B5%AC%EB%A6%AC%EC%8B%9C%20%EB%A7%88%EB%A3%A8%EB%B9%88\n출처: GenRank.com
+URL:https://chadaeho.github.io/genrank-ai-checkup/course/gg-guri/
+END:VEVENT
+END:VCALENDAR

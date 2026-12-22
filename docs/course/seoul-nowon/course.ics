@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//dongne-ai-mock//KO
+BEGIN:VEVENT
+UID:course-seoul-nowon-20261226@genrank-ai-checkup
+DTSTAMP:20261226T000000Z
+DTSTART;TZID=Asia/Seoul:20261226T113000
+DTEND;TZID=Asia/Seoul:20261226T160000
+SUMMARY:서울 노원구 AI 동네 탐방 코스
+LOCATION:서울 노원구 예향정 노원점
+DESCRIPTION:11:30 예향정 노원점 → 13:00 물레 (노원 카페) → 14:30 포레 3호점\n경로: https://www.google.com/maps/dir/?api=1&origin=%EC%84%9C%EC%9A%B8%20%EB%85%B8%EC%9B%90%EA%B5%AC%20%EC%98%88%ED%96%A5%EC%A0%95%20%EB%85%B8%EC%9B%90%EC%A0%90&destination=%EC%84%9C%EC%9A%B8%20%EB%85%B8%EC%9B%90%EA%B5%AC%20%ED%8F%AC%EB%A0%88%203%ED%98%B8%EC%A0%90&travelmode=walking&waypoints=%EC%84%9C%EC%9A%B8%20%EB%85%B8%EC%9B%90%EA%B5%AC%20%EB%AC%BC%EB%A0%88%20%28%EB%85%B8%EC%9B%90%20%EC%B9%B4%ED%8E%98%29\n출처: GenRank.com
+URL:https://chadaeho.github.io/genrank-ai-checkup/course/seoul-nowon/
+END:VEVENT
+END:VCALENDAR

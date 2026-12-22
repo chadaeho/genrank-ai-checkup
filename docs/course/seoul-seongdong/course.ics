@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//dongne-ai-mock//KO
+BEGIN:VEVENT
+UID:course-seoul-seongdong-20261226@genrank-ai-checkup
+DTSTAMP:20261226T000000Z
+DTSTART;TZID=Asia/Seoul:20261226T113000
+DTEND;TZID=Asia/Seoul:20261226T160000
+SUMMARY:서울 성동구 AI 동네 탐방 코스
+LOCATION:서울 성동구 희희 더블해피니스
+DESCRIPTION:11:30 희희 더블해피니스 → 13:00 어니언 성수 → 14:30 아나나사진관\n경로: https://www.google.com/maps/dir/?api=1&origin=%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%ED%9D%AC%ED%9D%AC%20%EB%8D%94%EB%B8%94%ED%95%B4%ED%94%BC%EB%8B%88%EC%8A%A4&destination=%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%95%84%EB%82%98%EB%82%98%EC%82%AC%EC%A7%84%EA%B4%80&travelmode=walking&waypoints=%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%96%B4%EB%8B%88%EC%96%B8%20%EC%84%B1%EC%88%98\n출처: GenRank.com
+URL:https://chadaeho.github.io/genrank-ai-checkup/course/seoul-seongdong/
+END:VEVENT
+END:VCALENDAR

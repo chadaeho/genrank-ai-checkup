@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//dongne-ai-mock//KO
+BEGIN:VEVENT
+UID:course-yeosu-20261226@genrank-ai-checkup
+DTSTAMP:20261226T000000Z
+DTSTART;TZID=Asia/Seoul:20261226T113000
+DTEND;TZID=Asia/Seoul:20261226T160000
+SUMMARY:전남 여수시 AI 동네 탐방 코스
+LOCATION:전남 여수시 라이라이
+DESCRIPTION:11:30 라이라이 → 13:00 낭만카페 → 14:30 꽃을봄\n경로: https://www.google.com/maps/dir/?api=1&origin=%EC%A0%84%EB%82%A8%20%EC%97%AC%EC%88%98%EC%8B%9C%20%EB%9D%BC%EC%9D%B4%EB%9D%BC%EC%9D%B4&destination=%EC%A0%84%EB%82%A8%20%EC%97%AC%EC%88%98%EC%8B%9C%20%EA%BD%83%EC%9D%84%EB%B4%84&travelmode=walking&waypoints=%EC%A0%84%EB%82%A8%20%EC%97%AC%EC%88%98%EC%8B%9C%20%EB%82%AD%EB%A7%8C%EC%B9%B4%ED%8E%98\n출처: GenRank.com
+URL:https://chadaeho.github.io/genrank-ai-checkup/course/yeosu/
+END:VEVENT
+END:VCALENDAR

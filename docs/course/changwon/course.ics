@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//dongne-ai-mock//KO
+BEGIN:VEVENT
+UID:course-changwon-20261226@genrank-ai-checkup
+DTSTAMP:20261226T000000Z
+DTSTART;TZID=Asia/Seoul:20261226T113000
+DTEND;TZID=Asia/Seoul:20261226T160000
+SUMMARY:경남 창원시 AI 동네 탐방 코스
+LOCATION:경남 창원시 성산명가
+DESCRIPTION:11:30 성산명가 → 13:00 하우요커피 → 14:30 레이첼플라워\n경로: https://www.google.com/maps/dir/?api=1&origin=%EA%B2%BD%EB%82%A8%20%EC%B0%BD%EC%9B%90%EC%8B%9C%20%EC%84%B1%EC%82%B0%EB%AA%85%EA%B0%80&destination=%EA%B2%BD%EB%82%A8%20%EC%B0%BD%EC%9B%90%EC%8B%9C%20%EB%A0%88%EC%9D%B4%EC%B2%BC%ED%94%8C%EB%9D%BC%EC%9B%8C&travelmode=walking&waypoints=%EA%B2%BD%EB%82%A8%20%EC%B0%BD%EC%9B%90%EC%8B%9C%20%ED%95%98%EC%9A%B0%EC%9A%94%EC%BB%A4%ED%94%BC\n출처: GenRank.com
+URL:https://chadaeho.github.io/genrank-ai-checkup/course/changwon/
+END:VEVENT
+END:VCALENDAR

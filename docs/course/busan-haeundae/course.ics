@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//dongne-ai-mock//KO
+BEGIN:VEVENT
+UID:course-busan-haeundae-20261226@genrank-ai-checkup
+DTSTAMP:20261226T000000Z
+DTSTART;TZID=Asia/Seoul:20261226T113000
+DTEND;TZID=Asia/Seoul:20261226T160000
+SUMMARY:부산 해운대구 AI 동네 탐방 코스
+LOCATION:부산 해운대구 해목
+DESCRIPTION:11:30 해목 → 13:00 워킹홀리데이 해운대 → 14:30 그린애플스터디카페 장산점\n경로: https://www.google.com/maps/dir/?api=1&origin=%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC%20%ED%95%B4%EB%AA%A9&destination=%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC%20%EA%B7%B8%EB%A6%B0%EC%95%A0%ED%94%8C%EC%8A%A4%ED%84%B0%EB%94%94%EC%B9%B4%ED%8E%98%20%EC%9E%A5%EC%82%B0%EC%A0%90&travelmode=walking&waypoints=%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC%20%EC%9B%8C%ED%82%B9%ED%99%80%EB%A6%AC%EB%8D%B0%EC%9D%B4%20%ED%95%B4%EC%9A%B4%EB%8C%80\n출처: GenRank.com
+URL:https://chadaeho.github.io/genrank-ai-checkup/course/busan-haeundae/
+END:VEVENT
+END:VCALENDAR

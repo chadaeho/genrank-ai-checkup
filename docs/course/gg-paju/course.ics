@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//dongne-ai-mock//KO
+BEGIN:VEVENT
+UID:course-gg-paju-20261226@genrank-ai-checkup
+DTSTAMP:20261226T000000Z
+DTSTART;TZID=Asia/Seoul:20261226T113000
+DTEND;TZID=Asia/Seoul:20261226T160000
+SUMMARY:경기 파주시 AI 동네 탐방 코스
+LOCATION:경기 파주시 통일동산두부마을
+DESCRIPTION:11:30 통일동산두부마을 → 13:00 더티트렁크 → 14:30 요즘사진관 파주야당점\n경로: https://www.google.com/maps/dir/?api=1&origin=%EA%B2%BD%EA%B8%B0%20%ED%8C%8C%EC%A3%BC%EC%8B%9C%20%ED%86%B5%EC%9D%BC%EB%8F%99%EC%82%B0%EB%91%90%EB%B6%80%EB%A7%88%EC%9D%84&destination=%EA%B2%BD%EA%B8%B0%20%ED%8C%8C%EC%A3%BC%EC%8B%9C%20%EC%9A%94%EC%A6%98%EC%82%AC%EC%A7%84%EA%B4%80%20%ED%8C%8C%EC%A3%BC%EC%95%BC%EB%8B%B9%EC%A0%90&travelmode=walking&waypoints=%EA%B2%BD%EA%B8%B0%20%ED%8C%8C%EC%A3%BC%EC%8B%9C%20%EB%8D%94%ED%8B%B0%ED%8A%B8%EB%A0%81%ED%81%AC\n출처: GenRank.com
+URL:https://chadaeho.github.io/genrank-ai-checkup/course/gg-paju/
+END:VEVENT
+END:VCALENDAR

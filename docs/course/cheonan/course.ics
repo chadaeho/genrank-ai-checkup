@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//dongne-ai-mock//KO
+BEGIN:VEVENT
+UID:course-cheonan-20261226@genrank-ai-checkup
+DTSTAMP:20261226T000000Z
+DTSTART;TZID=Asia/Seoul:20261226T113000
+DTEND;TZID=Asia/Seoul:20261226T160000
+SUMMARY:충남 천안시 AI 동네 탐방 코스
+LOCATION:충남 천안시 알토란한정식
+DESCRIPTION:11:30 알토란한정식 → 13:00 교토리 → 14:30 메리골드플라워\n경로: https://www.google.com/maps/dir/?api=1&origin=%EC%B6%A9%EB%82%A8%20%EC%B2%9C%EC%95%88%EC%8B%9C%20%EC%95%8C%ED%86%A0%EB%9E%80%ED%95%9C%EC%A0%95%EC%8B%9D&destination=%EC%B6%A9%EB%82%A8%20%EC%B2%9C%EC%95%88%EC%8B%9C%20%EB%A9%94%EB%A6%AC%EA%B3%A8%EB%93%9C%ED%94%8C%EB%9D%BC%EC%9B%8C&travelmode=walking&waypoints=%EC%B6%A9%EB%82%A8%20%EC%B2%9C%EC%95%88%EC%8B%9C%20%EA%B5%90%ED%86%A0%EB%A6%AC\n출처: GenRank.com
+URL:https://chadaeho.github.io/genrank-ai-checkup/course/cheonan/
+END:VEVENT
+END:VCALENDAR

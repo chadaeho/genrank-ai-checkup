@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//dongne-ai-mock//KO
+BEGIN:VEVENT
+UID:course-seoul-seodaemun-20261226@genrank-ai-checkup
+DTSTAMP:20261226T000000Z
+DTSTART;TZID=Asia/Seoul:20261226T113000
+DTEND;TZID=Asia/Seoul:20261226T160000
+SUMMARY:서울 서대문구 AI 동네 탐방 코스
+LOCATION:서울 서대문구 이석덕생면파스타 신촌점
+DESCRIPTION:11:30 이석덕생면파스타 신촌점 → 13:00 파이홀 → 14:30 스노우폭스플라워 신촌점\n경로: https://www.google.com/maps/dir/?api=1&origin=%EC%84%9C%EC%9A%B8%20%EC%84%9C%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EC%9D%B4%EC%84%9D%EB%8D%95%EC%83%9D%EB%A9%B4%ED%8C%8C%EC%8A%A4%ED%83%80%20%EC%8B%A0%EC%B4%8C%EC%A0%90&destination=%EC%84%9C%EC%9A%B8%20%EC%84%9C%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EC%8A%A4%EB%85%B8%EC%9A%B0%ED%8F%AD%EC%8A%A4%ED%94%8C%EB%9D%BC%EC%9B%8C%20%EC%8B%A0%EC%B4%8C%EC%A0%90&travelmode=walking&waypoints=%EC%84%9C%EC%9A%B8%20%EC%84%9C%EB%8C%80%EB%AC%B8%EA%B5%AC%20%ED%8C%8C%EC%9D%B4%ED%99%80\n출처: GenRank.com
+URL:https://chadaeho.github.io/genrank-ai-checkup/course/seoul-seodaemun/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//dongne-ai-mock//KO
+BEGIN:VEVENT
+UID:course-seoul-gwangjin-20261226@genrank-ai-checkup
+DTSTAMP:20261226T000000Z
+DTSTART;TZID=Asia/Seoul:20261226T113000
+DTEND;TZID=Asia/Seoul:20261226T160000
+SUMMARY:서울 광진구 AI 동네 탐방 코스
+LOCATION:서울 광진구 탄토탄토
+DESCRIPTION:11:30 탄토탄토 → 13:00 도우터 건대점 → 14:30 스노우폭스 플라워 건대입구점\n경로: https://www.google.com/maps/dir/?api=1&origin=%EC%84%9C%EC%9A%B8%20%EA%B4%91%EC%A7%84%EA%B5%AC%20%ED%83%84%ED%86%A0%ED%83%84%ED%86%A0&destination=%EC%84%9C%EC%9A%B8%20%EA%B4%91%EC%A7%84%EA%B5%AC%20%EC%8A%A4%EB%85%B8%EC%9A%B0%ED%8F%AD%EC%8A%A4%20%ED%94%8C%EB%9D%BC%EC%9B%8C%20%EA%B1%B4%EB%8C%80%EC%9E%85%EA%B5%AC%EC%A0%90&travelmode=walking&waypoints=%EC%84%9C%EC%9A%B8%20%EA%B4%91%EC%A7%84%EA%B5%AC%20%EB%8F%84%EC%9A%B0%ED%84%B0%20%EA%B1%B4%EB%8C%80%EC%A0%90\n출처: GenRank.com
+URL:https://chadaeho.github.io/genrank-ai-checkup/course/seoul-gwangjin/
+END:VEVENT
+END:VCALENDAR

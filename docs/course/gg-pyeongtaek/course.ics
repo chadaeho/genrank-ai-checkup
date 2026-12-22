@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//dongne-ai-mock//KO
+BEGIN:VEVENT
+UID:course-gg-pyeongtaek-20261226@genrank-ai-checkup
+DTSTAMP:20261226T000000Z
+DTSTART;TZID=Asia/Seoul:20261226T113000
+DTEND;TZID=Asia/Seoul:20261226T160000
+SUMMARY:경기 평택시 AI 동네 탐방 코스
+LOCATION:경기 평택시 김네집
+DESCRIPTION:11:30 김네집 → 13:00 호커스포커스로스터스 → 14:30 새로나스튜디오\n경로: https://www.google.com/maps/dir/?api=1&origin=%EA%B2%BD%EA%B8%B0%20%ED%8F%89%ED%83%9D%EC%8B%9C%20%EA%B9%80%EB%84%A4%EC%A7%91&destination=%EA%B2%BD%EA%B8%B0%20%ED%8F%89%ED%83%9D%EC%8B%9C%20%EC%83%88%EB%A1%9C%EB%82%98%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4&travelmode=walking&waypoints=%EA%B2%BD%EA%B8%B0%20%ED%8F%89%ED%83%9D%EC%8B%9C%20%ED%98%B8%EC%BB%A4%EC%8A%A4%ED%8F%AC%EC%BB%A4%EC%8A%A4%EB%A1%9C%EC%8A%A4%ED%84%B0%EC%8A%A4\n출처: GenRank.com
+URL:https://chadaeho.github.io/genrank-ai-checkup/course/gg-pyeongtaek/
+END:VEVENT
+END:VCALENDAR

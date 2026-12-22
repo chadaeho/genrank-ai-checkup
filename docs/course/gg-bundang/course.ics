@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//dongne-ai-mock//KO
+BEGIN:VEVENT
+UID:course-gg-bundang-20261226@genrank-ai-checkup
+DTSTAMP:20261226T000000Z
+DTSTART;TZID=Asia/Seoul:20261226T113000
+DTEND;TZID=Asia/Seoul:20261226T160000
+SUMMARY:경기 성남시 분당구 AI 동네 탐방 코스
+LOCATION:경기 성남시 분당구 중화
+DESCRIPTION:11:30 중화 → 13:00 K헤밍웨이카페 분당점 → 14:30 커피랑도서관 분당서현점\n경로: https://www.google.com/maps/dir/?api=1&origin=%EA%B2%BD%EA%B8%B0%20%EC%84%B1%EB%82%A8%EC%8B%9C%20%EB%B6%84%EB%8B%B9%EA%B5%AC%20%EC%A4%91%ED%99%94&destination=%EA%B2%BD%EA%B8%B0%20%EC%84%B1%EB%82%A8%EC%8B%9C%20%EB%B6%84%EB%8B%B9%EA%B5%AC%20%EC%BB%A4%ED%94%BC%EB%9E%91%EB%8F%84%EC%84%9C%EA%B4%80%20%EB%B6%84%EB%8B%B9%EC%84%9C%ED%98%84%EC%A0%90&travelmode=walking&waypoints=%EA%B2%BD%EA%B8%B0%20%EC%84%B1%EB%82%A8%EC%8B%9C%20%EB%B6%84%EB%8B%B9%EA%B5%AC%20K%ED%97%A4%EB%B0%8D%EC%9B%A8%EC%9D%B4%EC%B9%B4%ED%8E%98%20%EB%B6%84%EB%8B%B9%EC%A0%90\n출처: GenRank.com
+URL:https://chadaeho.github.io/genrank-ai-checkup/course/gg-bundang/
+END:VEVENT
+END:VCALENDAR

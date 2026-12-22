@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//dongne-ai-mock//KO
+BEGIN:VEVENT
+UID:course-gumi-20261226@genrank-ai-checkup
+DTSTAMP:20261226T000000Z
+DTSTART;TZID=Asia/Seoul:20261226T113000
+DTEND;TZID=Asia/Seoul:20261226T160000
+SUMMARY:경북 구미시 AI 동네 탐방 코스
+LOCATION:경북 구미시 빠리맨션
+DESCRIPTION:11:30 빠리맨션 → 13:00 하스커피 → 14:30 로렌스튜디오\n경로: https://www.google.com/maps/dir/?api=1&origin=%EA%B2%BD%EB%B6%81%20%EA%B5%AC%EB%AF%B8%EC%8B%9C%20%EB%B9%A0%EB%A6%AC%EB%A7%A8%EC%85%98&destination=%EA%B2%BD%EB%B6%81%20%EA%B5%AC%EB%AF%B8%EC%8B%9C%20%EB%A1%9C%EB%A0%8C%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4&travelmode=walking&waypoints=%EA%B2%BD%EB%B6%81%20%EA%B5%AC%EB%AF%B8%EC%8B%9C%20%ED%95%98%EC%8A%A4%EC%BB%A4%ED%94%BC\n출처: GenRank.com
+URL:https://chadaeho.github.io/genrank-ai-checkup/course/gumi/
+END:VEVENT
+END:VCALENDAR

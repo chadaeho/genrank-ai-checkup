@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//dongne-ai-mock//KO
+BEGIN:VEVENT
+UID:course-daegu-20261226@genrank-ai-checkup
+DTSTAMP:20261226T000000Z
+DTSTART;TZID=Asia/Seoul:20261226T113000
+DTEND;TZID=Asia/Seoul:20261226T160000
+SUMMARY:대구광역시 AI 동네 탐방 코스
+LOCATION:대구광역시 반월당 부자식당
+DESCRIPTION:11:30 반월당 부자식당 → 13:00 룰리커피 가창점 → 14:30 제우스플라워 동성로점\n경로: https://www.google.com/maps/dir/?api=1&origin=%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B0%98%EC%9B%94%EB%8B%B9%20%EB%B6%80%EC%9E%90%EC%8B%9D%EB%8B%B9&destination=%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%A0%9C%EC%9A%B0%EC%8A%A4%ED%94%8C%EB%9D%BC%EC%9B%8C%20%EB%8F%99%EC%84%B1%EB%A1%9C%EC%A0%90&travelmode=walking&waypoints=%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%A3%B0%EB%A6%AC%EC%BB%A4%ED%94%BC%20%EA%B0%80%EC%B0%BD%EC%A0%90\n출처: GenRank.com
+URL:https://chadaeho.github.io/genrank-ai-checkup/course/daegu/
+END:VEVENT
+END:VCALENDAR

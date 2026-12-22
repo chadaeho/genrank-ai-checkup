@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//dongne-ai-mock//KO
+BEGIN:VEVENT
+UID:course-daegu-suseong-20261226@genrank-ai-checkup
+DTSTAMP:20261226T000000Z
+DTSTART;TZID=Asia/Seoul:20261226T113000
+DTEND;TZID=Asia/Seoul:20261226T160000
+SUMMARY:대구 수성구 AI 동네 탐방 코스
+LOCATION:대구 수성구 용지봉
+DESCRIPTION:11:30 용지봉 → 13:00 브리튼헨지 → 14:30 몬탁스튜디오\n경로: https://www.google.com/maps/dir/?api=1&origin=%EB%8C%80%EA%B5%AC%20%EC%88%98%EC%84%B1%EA%B5%AC%20%EC%9A%A9%EC%A7%80%EB%B4%89&destination=%EB%8C%80%EA%B5%AC%20%EC%88%98%EC%84%B1%EA%B5%AC%20%EB%AA%AC%ED%83%81%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4&travelmode=walking&waypoints=%EB%8C%80%EA%B5%AC%20%EC%88%98%EC%84%B1%EA%B5%AC%20%EB%B8%8C%EB%A6%AC%ED%8A%BC%ED%97%A8%EC%A7%80\n출처: GenRank.com
+URL:https://chadaeho.github.io/genrank-ai-checkup/course/daegu-suseong/
+END:VEVENT
+END:VCALENDAR

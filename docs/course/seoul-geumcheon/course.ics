@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//dongne-ai-mock//KO
+BEGIN:VEVENT
+UID:course-seoul-geumcheon-20261226@genrank-ai-checkup
+DTSTAMP:20261226T000000Z
+DTSTART;TZID=Asia/Seoul:20261226T113000
+DTEND;TZID=Asia/Seoul:20261226T160000
+SUMMARY:서울 금천구 AI 동네 탐방 코스
+LOCATION:서울 금천구 최우영고기야
+DESCRIPTION:11:30 최우영고기야 → 13:00 인크커피 가산점 → 14:30 블로썸가든\n경로: https://www.google.com/maps/dir/?api=1&origin=%EC%84%9C%EC%9A%B8%20%EA%B8%88%EC%B2%9C%EA%B5%AC%20%EC%B5%9C%EC%9A%B0%EC%98%81%EA%B3%A0%EA%B8%B0%EC%95%BC&destination=%EC%84%9C%EC%9A%B8%20%EA%B8%88%EC%B2%9C%EA%B5%AC%20%EB%B8%94%EB%A1%9C%EC%8D%B8%EA%B0%80%EB%93%A0&travelmode=walking&waypoints=%EC%84%9C%EC%9A%B8%20%EA%B8%88%EC%B2%9C%EA%B5%AC%20%EC%9D%B8%ED%81%AC%EC%BB%A4%ED%94%BC%20%EA%B0%80%EC%82%B0%EC%A0%90\n출처: GenRank.com
+URL:https://chadaeho.github.io/genrank-ai-checkup/course/seoul-geumcheon/
+END:VEVENT
+END:VCALENDAR
