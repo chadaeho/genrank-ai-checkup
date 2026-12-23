@@ -51,12 +51,23 @@
   const getJSON = (url) => {
     const v = INDEX && INDEX.updated ? (url.includes("?") ? "&" : "?") + "v=" + encodeURIComponent(INDEX.updated) : "";
     if (!cache.has(url)) {
-      const p = fetch(url + v).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+      // 12초가 지나도 응답이 없으면 요청을 멈추고(AbortError) 화면에 '다시 불러오기'를 보여 줌
+      const ctl = typeof AbortController === "function" ? new AbortController() : null;
+      const stop = setTimeout(() => ctl && ctl.abort(), 12000);
+      const p = fetch(url + v, ctl ? { signal: ctl.signal } : {})
+        .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .finally(() => clearTimeout(stop));
       p.catch(() => cache.delete(url)); // 실패한 요청은 다시 시도할 수 있게
       cache.set(url, p);
     }
     return cache.get(url);
   };
+  // 4초가 지나도 끝나지 않으면 로딩 문구를 '응답이 늦어지고 있습니다'로 바꿈
+  const slowNote = (el, ms = 4000) => {
+    const t = setTimeout(() => { const l = el && el.querySelector(".loading"); if (l) l.textContent = "응답이 늦어지고 있습니다. 잠시만 기다려 주십시오… (12초가 지나면 중단하고 다시 불러오기 버튼을 보여 드립니다)"; }, ms);
+    return () => clearTimeout(t);
+  };
+  const errText = (e) => (e && e.name === "AbortError" ? "응답이 12초 넘게 없어 멈춤" : navigator.onLine ? "응답 오류" : "인터넷 연결 끊김");
 
   const form = $("#form"), regionSel = $("#region"), leafSel = $("#leaf"), shopIn = $("#shop"), hint = $("#hint"), report = $("#report");
   let names = {}; // leaf -> [가게 이름]
@@ -170,11 +181,13 @@
     const slug = regionSel.value, leaf = leafSel.value, shop = shopIn.value.trim();
     if (!slug || !leaf) return;
     report.hidden = false;
-    report.innerHTML = '<div class="loading">검진 중입니다…</div>';
+    report.innerHTML = '<div class="loading" role="status">검진 중입니다…</div>';
     let it;
-    try { it = await getJSON(`data/r/${slug}/${leaf}.json`); }
+    const done = slowNote(report);
+    try { it = await getJSON(`data/r/${slug}/${leaf}.json`); done(); }
     catch (e) {
-      report.innerHTML = `<div class="empty err">이 지역·업종의 측정 자료를 불러오지 못했습니다(${esc(navigator.onLine ? "응답 오류" : "인터넷 연결 끊김")}). <button class="btn" data-retry>다시 불러오기</button></div>`;
+      done();
+      report.innerHTML = `<div class="empty err">이 지역·업종의 측정 자료를 불러오지 못했습니다(${esc(errText(e))}). <button class="btn" data-retry>다시 불러오기</button></div>`;
       $("[data-retry]", report).addEventListener("click", () => run(push, confirmed));
       return;
     }
