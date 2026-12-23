@@ -325,7 +325,7 @@ def make_course(xs):
             continue
         x, eid, k, by = pick
         st = x.shop(eid)
-        st.update({"when": when, "label": label, "leaf": x.leaf, "leafname": x.leafname, "k": k, "of": len(x.ok),
+        st.update({"when": when, "label": label, "leaf": x.leaf, "rslug": x.slug, "leafname": x.leafname, "k": k, "of": len(x.ok),
                    "ais": [mname(m, x.it["models"]) for m in by], "m4": x.m4.get(eid, 0), "q": x.qurl, "ask": x.it["q"],
                    "say": short_say(x, eid)})
         stops.append(st)
@@ -374,7 +374,8 @@ def stop_html(i, st):
             f'<p class="c-links"><a class="btn" href="{E(st["naver"])}" target="_blank" rel="noopener">네이버 지도</a> '
             f'<a class="btn" href="{E(st["kakao"])}" target="_blank" rel="noopener">카카오맵</a> '
             f'<a href="{E(st["gr"])}" target="_blank" rel="noopener">GenRank.com 가게 원자료 ↗</a> '
-            f'<span>· 질문 “<a href="{E(st["q"])}" target="_blank" rel="noopener">{E(st["ask"])}</a>”</span></p></div></li>')
+            f'<span>· 질문 “<a href="{E(st["q"])}" target="_blank" rel="noopener">{E(st["ask"])}</a>”</span> '
+            f'<span>· <a href="../../r/{E(st["rslug"])}/{E(st["leaf"])}/">이 질문 주간 정리</a></span></p></div></li>')
 
 
 def course_page(c, fact, week, kno):
@@ -459,7 +460,7 @@ def toc_html(qset, week, kno, courses, sets):
     """첫 화면 정적 본문: 이번 회차 문제 목록, 이번 주 대표 코스, 지역별 문제지·코스 주소"""
     wk = wkfmt(week)
     qs = "".join(f'<li><span class="qtag">{E(q["tag"])}</span> <b>{E(q["region"])} · {E(q["leafname"])}</b> — {E(q["prompt"])} '
-                 f'<a href="{E(q["src"])}" target="_blank" rel="noopener">질문 원자료 ↗</a></li>' for q in qset["questions"])
+                 f'<a href="r/{E(q["rslug"])}/{E(q["leaf"])}/">이 질문 주간 정리</a> · <a href="{E(q["src"])}" target="_blank" rel="noopener">질문 원자료 ↗</a></li>' for q in qset["questions"])
     best = qset.get("course")
     cs = ""
     if best:
