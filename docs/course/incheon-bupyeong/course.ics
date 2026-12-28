@@ -7,8 +7,8 @@ DTSTAMP:20270102T000000Z
 DTSTART;TZID=Asia/Seoul:20270102T113000
 DTEND;TZID=Asia/Seoul:20270102T160000
 SUMMARY:인천 부평구 AI 동네 탐방 코스
-LOCATION:인천 부평구 키치키치다이닝
-DESCRIPTION:11:30 키치키치다이닝 → 13:00 묵음 → 14:30 타임유 스터디카페 부평산곡점\n경로: https://www.google.com/maps/dir/?api=1&origin=%EC%9D%B8%EC%B2%9C%20%EB%B6%80%ED%8F%89%EA%B5%AC%20%ED%82%A4%EC%B9%98%ED%82%A4%EC%B9%98%EB%8B%A4%EC%9D%B4%EB%8B%9D&destination=%EC%9D%B8%EC%B2%9C%20%EB%B6%80%ED%8F%89%EA%B5%AC%20%ED%83%80%EC%9E%84%EC%9C%A0%20%EC%8A%A4%ED%84%B0%EB%94%94%EC%B9%B4%ED%8E%98%20%EB%B6%80%ED%8F%89%EC%82%B0%EA%B3%A1%EC%A0%90&travelmode=walking&waypoints=%EC%9D%B8%EC%B2%9C%20%EB%B6%80%ED%8F%89%EA%B5%AC%20%EB%AC%B5%EC%9D%8C\n출처: GenRank.com
+LOCATION:인천 부평구 콩뜨는집
+DESCRIPTION:11:30 콩뜨는집 → 13:00 브라운캣 → 14:30 더뮤즈플라워\n경로: https://www.google.com/maps/dir/?api=1&origin=%EC%9D%B8%EC%B2%9C%20%EB%B6%80%ED%8F%89%EA%B5%AC%20%EC%BD%A9%EB%9C%A8%EB%8A%94%EC%A7%91&destination=%EC%9D%B8%EC%B2%9C%20%EB%B6%80%ED%8F%89%EA%B5%AC%20%EB%8D%94%EB%AE%A4%EC%A6%88%ED%94%8C%EB%9D%BC%EC%9B%8C&travelmode=walking&waypoints=%EC%9D%B8%EC%B2%9C%20%EB%B6%80%ED%8F%89%EA%B5%AC%20%EB%B8%8C%EB%9D%BC%EC%9A%B4%EC%BA%A3\n출처: GenRank.com
 URL:https://chadaeho.github.io/genrank-ai-checkup/course/incheon-bupyeong/
 END:VEVENT
 END:VCALENDAR

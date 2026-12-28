@@ -7,8 +7,8 @@ DTSTAMP:20270102T000000Z
 DTSTART;TZID=Asia/Seoul:20270102T113000
 DTEND;TZID=Asia/Seoul:20270102T160000
 SUMMARY:경북 구미시 AI 동네 탐방 코스
-LOCATION:경북 구미시 빠리맨션
-DESCRIPTION:11:30 빠리맨션 → 13:00 하스커피 → 14:30 로렌스튜디오\n경로: https://www.google.com/maps/dir/?api=1&origin=%EA%B2%BD%EB%B6%81%20%EA%B5%AC%EB%AF%B8%EC%8B%9C%20%EB%B9%A0%EB%A6%AC%EB%A7%A8%EC%85%98&destination=%EA%B2%BD%EB%B6%81%20%EA%B5%AC%EB%AF%B8%EC%8B%9C%20%EB%A1%9C%EB%A0%8C%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4&travelmode=walking&waypoints=%EA%B2%BD%EB%B6%81%20%EA%B5%AC%EB%AF%B8%EC%8B%9C%20%ED%95%98%EC%8A%A4%EC%BB%A4%ED%94%BC\n출처: GenRank.com
+LOCATION:경북 구미시 곤지곤지
+DESCRIPTION:11:30 곤지곤지 → 13:00 모에누베이커리 → 14:30 사랑이야기스튜디오 구미점\n경로: https://www.google.com/maps/dir/?api=1&origin=%EA%B2%BD%EB%B6%81%20%EA%B5%AC%EB%AF%B8%EC%8B%9C%20%EA%B3%A4%EC%A7%80%EA%B3%A4%EC%A7%80&destination=%EA%B2%BD%EB%B6%81%20%EA%B5%AC%EB%AF%B8%EC%8B%9C%20%EC%82%AC%EB%9E%91%EC%9D%B4%EC%95%BC%EA%B8%B0%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4%20%EA%B5%AC%EB%AF%B8%EC%A0%90&travelmode=walking&waypoints=%EA%B2%BD%EB%B6%81%20%EA%B5%AC%EB%AF%B8%EC%8B%9C%20%EB%AA%A8%EC%97%90%EB%88%84%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC\n출처: GenRank.com
 URL:https://chadaeho.github.io/genrank-ai-checkup/course/gumi/
 END:VEVENT
 END:VCALENDAR

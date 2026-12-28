@@ -7,8 +7,8 @@ DTSTAMP:20270102T000000Z
 DTSTART;TZID=Asia/Seoul:20270102T113000
 DTEND;TZID=Asia/Seoul:20270102T160000
 SUMMARY:강원 강릉시 AI 동네 탐방 코스
-LOCATION:강원 강릉시 동화가든 본점
-DESCRIPTION:11:30 동화가든 본점 → 13:00 카페 툇마루 → 14:30 충만한사진관\n경로: https://www.google.com/maps/dir/?api=1&origin=%EA%B0%95%EC%9B%90%20%EA%B0%95%EB%A6%89%EC%8B%9C%20%EB%8F%99%ED%99%94%EA%B0%80%EB%93%A0%20%EB%B3%B8%EC%A0%90&destination=%EA%B0%95%EC%9B%90%20%EA%B0%95%EB%A6%89%EC%8B%9C%20%EC%B6%A9%EB%A7%8C%ED%95%9C%EC%82%AC%EC%A7%84%EA%B4%80&travelmode=walking&waypoints=%EA%B0%95%EC%9B%90%20%EA%B0%95%EB%A6%89%EC%8B%9C%20%EC%B9%B4%ED%8E%98%20%ED%88%87%EB%A7%88%EB%A3%A8\n출처: GenRank.com
+LOCATION:강원 강릉시 엄지네포장마차 (본점)
+DESCRIPTION:11:30 엄지네포장마차 (본점) → 13:00 보사노바 커피로스터스 강릉점 → 14:30 메종플라워\n경로: https://www.google.com/maps/dir/?api=1&origin=%EA%B0%95%EC%9B%90%20%EA%B0%95%EB%A6%89%EC%8B%9C%20%EC%97%84%EC%A7%80%EB%84%A4%ED%8F%AC%EC%9E%A5%EB%A7%88%EC%B0%A8%20%28%EB%B3%B8%EC%A0%90%29&destination=%EA%B0%95%EC%9B%90%20%EA%B0%95%EB%A6%89%EC%8B%9C%20%EB%A9%94%EC%A2%85%ED%94%8C%EB%9D%BC%EC%9B%8C&travelmode=walking&waypoints=%EA%B0%95%EC%9B%90%20%EA%B0%95%EB%A6%89%EC%8B%9C%20%EB%B3%B4%EC%82%AC%EB%85%B8%EB%B0%94%20%EC%BB%A4%ED%94%BC%EB%A1%9C%EC%8A%A4%ED%84%B0%EC%8A%A4%20%EA%B0%95%EB%A6%89%EC%A0%90\n출처: GenRank.com
 URL:https://chadaeho.github.io/genrank-ai-checkup/course/gangneung/
 END:VEVENT
 END:VCALENDAR

@@ -8,7 +8,7 @@ DTSTART;TZID=Asia/Seoul:20270102T113000
 DTEND;TZID=Asia/Seoul:20270102T160000
 SUMMARY:경기 안양시 동안구 AI 동네 탐방 코스
 LOCATION:경기 안양시 동안구 투파인드피터 범계점
-DESCRIPTION:11:30 투파인드피터 범계점 → 13:00 M365 → 14:30 평촌포시즌플라워\n경로: https://www.google.com/maps/dir/?api=1&origin=%EA%B2%BD%EA%B8%B0%20%EC%95%88%EC%96%91%EC%8B%9C%20%EB%8F%99%EC%95%88%EA%B5%AC%20%ED%88%AC%ED%8C%8C%EC%9D%B8%EB%93%9C%ED%94%BC%ED%84%B0%20%EB%B2%94%EA%B3%84%EC%A0%90&destination=%EA%B2%BD%EA%B8%B0%20%EC%95%88%EC%96%91%EC%8B%9C%20%EB%8F%99%EC%95%88%EA%B5%AC%20%ED%8F%89%EC%B4%8C%ED%8F%AC%EC%8B%9C%EC%A6%8C%ED%94%8C%EB%9D%BC%EC%9B%8C&travelmode=walking&waypoints=%EA%B2%BD%EA%B8%B0%20%EC%95%88%EC%96%91%EC%8B%9C%20%EB%8F%99%EC%95%88%EA%B5%AC%20M365\n출처: GenRank.com
+DESCRIPTION:11:30 투파인드피터 범계점 → 13:00 숨맑은집 평촌점 → 14:30 평촌포시즌플라워\n경로: https://www.google.com/maps/dir/?api=1&origin=%EA%B2%BD%EA%B8%B0%20%EC%95%88%EC%96%91%EC%8B%9C%20%EB%8F%99%EC%95%88%EA%B5%AC%20%ED%88%AC%ED%8C%8C%EC%9D%B8%EB%93%9C%ED%94%BC%ED%84%B0%20%EB%B2%94%EA%B3%84%EC%A0%90&destination=%EA%B2%BD%EA%B8%B0%20%EC%95%88%EC%96%91%EC%8B%9C%20%EB%8F%99%EC%95%88%EA%B5%AC%20%ED%8F%89%EC%B4%8C%ED%8F%AC%EC%8B%9C%EC%A6%8C%ED%94%8C%EB%9D%BC%EC%9B%8C&travelmode=walking&waypoints=%EA%B2%BD%EA%B8%B0%20%EC%95%88%EC%96%91%EC%8B%9C%20%EB%8F%99%EC%95%88%EA%B5%AC%20%EC%88%A8%EB%A7%91%EC%9D%80%EC%A7%91%20%ED%8F%89%EC%B4%8C%EC%A0%90\n출처: GenRank.com
 URL:https://chadaeho.github.io/genrank-ai-checkup/course/gg-anyang/
 END:VEVENT
 END:VCALENDAR

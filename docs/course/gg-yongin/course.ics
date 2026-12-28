@@ -7,8 +7,8 @@ DTSTAMP:20270102T000000Z
 DTSTART;TZID=Asia/Seoul:20270102T113000
 DTEND;TZID=Asia/Seoul:20270102T160000
 SUMMARY:경기 용인시 AI 동네 탐방 코스
-LOCATION:경기 용인시 유담들밥 용인본점
-DESCRIPTION:11:30 유담들밥 용인본점 → 13:00 묵리459 → 14:30 예쁜꽃 용인역북점\n경로: https://www.google.com/maps/dir/?api=1&origin=%EA%B2%BD%EA%B8%B0%20%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EC%9C%A0%EB%8B%B4%EB%93%A4%EB%B0%A5%20%EC%9A%A9%EC%9D%B8%EB%B3%B8%EC%A0%90&destination=%EA%B2%BD%EA%B8%B0%20%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EC%98%88%EC%81%9C%EA%BD%83%20%EC%9A%A9%EC%9D%B8%EC%97%AD%EB%B6%81%EC%A0%90&travelmode=walking&waypoints=%EA%B2%BD%EA%B8%B0%20%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EB%AC%B5%EB%A6%AC459\n출처: GenRank.com
+LOCATION:경기 용인시 고기리막국수
+DESCRIPTION:11:30 고기리막국수 → 13:00 포레스트아웃딩즈 용인점 → 14:30 버드903스튜디오\n경로: https://www.google.com/maps/dir/?api=1&origin=%EA%B2%BD%EA%B8%B0%20%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EA%B3%A0%EA%B8%B0%EB%A6%AC%EB%A7%89%EA%B5%AD%EC%88%98&destination=%EA%B2%BD%EA%B8%B0%20%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EB%B2%84%EB%93%9C903%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4&travelmode=walking&waypoints=%EA%B2%BD%EA%B8%B0%20%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%ED%8F%AC%EB%A0%88%EC%8A%A4%ED%8A%B8%EC%95%84%EC%9B%83%EB%94%A9%EC%A6%88%20%EC%9A%A9%EC%9D%B8%EC%A0%90\n출처: GenRank.com
 URL:https://chadaeho.github.io/genrank-ai-checkup/course/gg-yongin/
 END:VEVENT
 END:VCALENDAR
