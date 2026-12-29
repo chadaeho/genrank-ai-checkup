@@ -7,8 +7,8 @@ DTSTAMP:20270102T000000Z
 DTSTART;TZID=Asia/Seoul:20270102T113000
 DTEND;TZID=Asia/Seoul:20270102T160000
 SUMMARY:서울 용산구 AI 동네 탐방 코스
-LOCATION:서울 용산구 꺼거
-DESCRIPTION:11:30 꺼거 → 13:00 도토리 용산점 → 14:30 감나무 사진관\n경로: https://www.google.com/maps/dir/?api=1&origin=%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EA%BA%BC%EA%B1%B0&destination=%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EA%B0%90%EB%82%98%EB%AC%B4%20%EC%82%AC%EC%A7%84%EA%B4%80&travelmode=walking&waypoints=%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EB%8F%84%ED%86%A0%EB%A6%AC%20%EC%9A%A9%EC%82%B0%EC%A0%90\n출처: GenRank.com
+LOCATION:서울 용산구 섬집
+DESCRIPTION:11:30 섬집 → 13:00 카페슈스 용산점 → 14:30 플로블랑 신용산\n경로: https://www.google.com/maps/dir/?api=1&origin=%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EC%84%AC%EC%A7%91&destination=%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%ED%94%8C%EB%A1%9C%EB%B8%94%EB%9E%91%20%EC%8B%A0%EC%9A%A9%EC%82%B0&travelmode=walking&waypoints=%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EC%B9%B4%ED%8E%98%EC%8A%88%EC%8A%A4%20%EC%9A%A9%EC%82%B0%EC%A0%90\n출처: GenRank.com
 URL:https://chadaeho.github.io/genrank-ai-checkup/course/seoul-yongsan/
 END:VEVENT
 END:VCALENDAR

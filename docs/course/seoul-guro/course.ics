@@ -7,8 +7,8 @@ DTSTAMP:20270102T000000Z
 DTSTART;TZID=Asia/Seoul:20270102T113000
 DTEND;TZID=Asia/Seoul:20270102T160000
 SUMMARY:서울 구로구 AI 동네 탐방 코스
-LOCATION:서울 구로구 신도림 참족발
-DESCRIPTION:11:30 신도림 참족발 → 13:00 비포어 커피 로스터스 → 14:30 플로버\n경로: https://www.google.com/maps/dir/?api=1&origin=%EC%84%9C%EC%9A%B8%20%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EC%8B%A0%EB%8F%84%EB%A6%BC%20%EC%B0%B8%EC%A1%B1%EB%B0%9C&destination=%EC%84%9C%EC%9A%B8%20%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%ED%94%8C%EB%A1%9C%EB%B2%84&travelmode=walking&waypoints=%EC%84%9C%EC%9A%B8%20%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EB%B9%84%ED%8F%AC%EC%96%B4%20%EC%BB%A4%ED%94%BC%20%EB%A1%9C%EC%8A%A4%ED%84%B0%EC%8A%A4\n출처: GenRank.com
+LOCATION:서울 구로구 도림항
+DESCRIPTION:11:30 도림항 → 13:00 비포어 커피 로스터스 → 14:30 복숭사진관\n경로: https://www.google.com/maps/dir/?api=1&origin=%EC%84%9C%EC%9A%B8%20%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EB%8F%84%EB%A6%BC%ED%95%AD&destination=%EC%84%9C%EC%9A%B8%20%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EB%B3%B5%EC%88%AD%EC%82%AC%EC%A7%84%EA%B4%80&travelmode=walking&waypoints=%EC%84%9C%EC%9A%B8%20%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EB%B9%84%ED%8F%AC%EC%96%B4%20%EC%BB%A4%ED%94%BC%20%EB%A1%9C%EC%8A%A4%ED%84%B0%EC%8A%A4\n출처: GenRank.com
 URL:https://chadaeho.github.io/genrank-ai-checkup/course/seoul-guro/
 END:VEVENT
 END:VCALENDAR

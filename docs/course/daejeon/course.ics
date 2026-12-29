@@ -7,8 +7,8 @@ DTSTAMP:20270102T000000Z
 DTSTART;TZID=Asia/Seoul:20270102T113000
 DTEND;TZID=Asia/Seoul:20270102T160000
 SUMMARY:대전광역시 AI 동네 탐방 코스
-LOCATION:대전광역시 광천식당
-DESCRIPTION:11:30 광천식당 → 13:00 커피인터뷰 → 14:30 비올레뜨\n경로: https://www.google.com/maps/dir/?api=1&origin=%EB%8C%80%EC%A0%84%EA%B4%91%EC%97%AD%EC%8B%9C%20%EA%B4%91%EC%B2%9C%EC%8B%9D%EB%8B%B9&destination=%EB%8C%80%EC%A0%84%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B9%84%EC%98%AC%EB%A0%88%EB%9C%A8&travelmode=walking&waypoints=%EB%8C%80%EC%A0%84%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%BB%A4%ED%94%BC%EC%9D%B8%ED%84%B0%EB%B7%B0\n출처: GenRank.com
+LOCATION:대전광역시 희락반점
+DESCRIPTION:11:30 희락반점 → 13:00 커피인터뷰 → 14:30 네이버 예약\n경로: https://www.google.com/maps/dir/?api=1&origin=%EB%8C%80%EC%A0%84%EA%B4%91%EC%97%AD%EC%8B%9C%20%ED%9D%AC%EB%9D%BD%EB%B0%98%EC%A0%90&destination=%EB%8C%80%EC%A0%84%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%84%A4%EC%9D%B4%EB%B2%84%20%EC%98%88%EC%95%BD&travelmode=walking&waypoints=%EB%8C%80%EC%A0%84%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%BB%A4%ED%94%BC%EC%9D%B8%ED%84%B0%EB%B7%B0\n출처: GenRank.com
 URL:https://chadaeho.github.io/genrank-ai-checkup/course/daejeon/
 END:VEVENT
 END:VCALENDAR

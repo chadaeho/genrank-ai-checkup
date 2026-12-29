@@ -8,7 +8,7 @@ DTSTART;TZID=Asia/Seoul:20270102T113000
 DTEND;TZID=Asia/Seoul:20270102T160000
 SUMMARY:서울 동대문구 AI 동네 탐방 코스
 LOCATION:서울 동대문구 혜성칼국수
-DESCRIPTION:11:30 혜성칼국수 → 13:00 카페청량 → 14:30 리피러브\n경로: https://www.google.com/maps/dir/?api=1&origin=%EC%84%9C%EC%9A%B8%20%EB%8F%99%EB%8C%80%EB%AC%B8%EA%B5%AC%20%ED%98%9C%EC%84%B1%EC%B9%BC%EA%B5%AD%EC%88%98&destination=%EC%84%9C%EC%9A%B8%20%EB%8F%99%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EB%A6%AC%ED%94%BC%EB%9F%AC%EB%B8%8C&travelmode=walking&waypoints=%EC%84%9C%EC%9A%B8%20%EB%8F%99%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EC%B9%B4%ED%8E%98%EC%B2%AD%EB%9F%89\n출처: GenRank.com
+DESCRIPTION:11:30 혜성칼국수 → 13:00 커피한약방 청량리점 → 14:30 아이린플라워 청량리점\n경로: https://www.google.com/maps/dir/?api=1&origin=%EC%84%9C%EC%9A%B8%20%EB%8F%99%EB%8C%80%EB%AC%B8%EA%B5%AC%20%ED%98%9C%EC%84%B1%EC%B9%BC%EA%B5%AD%EC%88%98&destination=%EC%84%9C%EC%9A%B8%20%EB%8F%99%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EC%95%84%EC%9D%B4%EB%A6%B0%ED%94%8C%EB%9D%BC%EC%9B%8C%20%EC%B2%AD%EB%9F%89%EB%A6%AC%EC%A0%90&travelmode=walking&waypoints=%EC%84%9C%EC%9A%B8%20%EB%8F%99%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EC%BB%A4%ED%94%BC%ED%95%9C%EC%95%BD%EB%B0%A9%20%EC%B2%AD%EB%9F%89%EB%A6%AC%EC%A0%90\n출처: GenRank.com
 URL:https://chadaeho.github.io/genrank-ai-checkup/course/seoul-dongdaemun/
 END:VEVENT
 END:VCALENDAR
